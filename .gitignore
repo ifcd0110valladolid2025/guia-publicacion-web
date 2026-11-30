@@ -27,3 +27,23 @@ lerna-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Tablón: secretos y datos de ejecución, no esquemas de ejemplo
+*.private.php
+*.private.sql
+*.dump
+*.sql.gz
+*.sqlite*
+*.log
+CAMBIOS.md
+/coverage/
+/test-results/
+/playwright-report/
+/docs/render/
+
+# Otras configuraciones privadas
+.env.*
+!.env.example
+
+/server/config.php
+/server/taller-config.php

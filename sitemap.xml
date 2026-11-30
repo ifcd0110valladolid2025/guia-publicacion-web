@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/</loc>
-    <lastmod>2026-03-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/politica-privacidad.html</loc>
-    <lastmod>2026-03-06</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/wamp.html</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/comandos.html</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/ftp.html</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/sitemap.html</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/robots.html</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/meta.html</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/actividades.html</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/tablon.html</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/glosario.html</loc></url>
+  <url><loc>https://ifcd0110valladolid2025.github.io/guia-publicacion-web/public/politica-privacidad.html</loc></url>
 </urlset>

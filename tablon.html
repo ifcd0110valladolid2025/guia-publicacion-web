@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Comprueba dónde se guarda un mensaje · Guía de publicación web</title>
+<meta name="description" content="Vas a escribir una frase, pedir al servidor que la guarde y volver a leerla después de recargar. Así distinguirás lo que está escrito en una página de los datos que conserva una base de datos.">
+<link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/tablon.html">
+<meta property="og:title" content="Comprueba dónde se guarda un mensaje"><meta property="og:description" content="Vas a escribir una frase, pedir al servidor que la guarde y volver a leerla después de recargar. Así distinguirás lo que está escrito en una página de los datos que conserva una base de datos.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/tablon.html">
+<meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/vendor/bootstrap-icons.css">
+<link rel="stylesheet" href="css/aula.css">
+<script defer src="js/consent-ga4.js"></script>
+<script defer src="js/board-config.js"></script>
+<script defer src="js/board.js"></script>
+</head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a aria-current="page" href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Tablón del aula</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html" aria-current="page">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html" aria-current="page">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="tablon" class="chapter"><header class="chapter-head"><p class="kicker">Practicar y consultar</p><h1>Comprueba dónde se guarda un mensaje</h1><p class="intro">Vas a escribir una frase, pedir al servidor que la guarde y volver a leerla después de recargar. Así distinguirás lo que está escrito en una página de los datos que conserva una base de datos.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Una prueba que puedes reconocer</h2><p>Si el aviso de conexión indica que puedes escribir, usa «Bici azul» como alias y «He encontrado el horario del sábado» como mensaje. Tras guardar, busca ambos textos juntos en la lista. Actualízala y vuelve a buscar la misma entrada con la misma fecha.</p><a class="tool-link" href="#boardStatus">Ver la conexión y escribir ↓</a></section><div>
+                        <div class="lesson-intro">
+                            
+                            <h2 id="apartado-1">Antes de escribir: qué es este tablón</h2>
+                            <p>Es una lista compartida con un máximo de diez mensajes. Un <strong><a href="glosario.html#glosario-alias">alias</a></strong> es un nombre
+                                inventado para firmar, como «Bici azul». Escribe mensajes de práctica, por ejemplo «Hoy
+                                he aprendido para qué sirve Apache». No incluyas información personal.</p>
+                            <p>Cuando pulsas Guardar mensaje, el navegador lo envía al servidor. El servidor lo
+                                comprueba, lo guarda en la <strong><a href="glosario.html#glosario-base-datos">base de datos</a></strong> (el lugar donde se
+                                organizan los registros) y añade su fecha y hora. El navegador recibe la respuesta y
+                                actualiza la lista.</p>
+                            <h2 id="apartado-2">Qué conexión estás utilizando</h2>
+                            <p>Si estás en la guía de <strong>GitHub Pages</strong>, tus mensajes se leen y se guardan en <strong>Supabase</strong>, en Internet. Si abres la guía en <code>http://guia-publicacion-web/</code>, PHP consulta <strong>MySQL en WAMP</strong>. Son listas independientes. Mira el origen que aparece a continuación antes de enviar una frase. El catálogo del taller tiene sus propias tablas de servicios y horarios.</p>
+                        </div>
+                        <p id="boardProvider"></p>
+                        <p id="boardStatus" role="status" aria-live="polite"></p>
+                        <div class="board-walkthrough">
+                            <h2 id="apartado-3">Guarda tu primer mensaje</h2>
+                            <ol>
+                                <li>Comprueba el aviso de conexión. Si dice que el tablón no está preparado o no puede
+                                    conectar, lee el apartado de ayuda que hay debajo. Puedes seguir estudiando el resto
+                                    de la guía.</li>
+                                <li>Escribe un alias inventado en el primer campo y una frase de práctica en Mensaje.
+                                    Ambos campos deben tener contenido.</li>
+                                <li>En la versión de Internet, usa el código de aula que te facilite y completa la comprobación CAPTCHA, que ayuda a distinguir a una persona de
+                                    un programa automático. Si no aparece esa petición en WAMP, no te falta ningún paso.
+                                </li>
+                                <li>Pulsa <strong>Guardar mensaje</strong> una vez y espera al aviso. No vuelvas a
+                                    pulsar mientras se está enviando.</li>
+                                <li>Lee el mensaje en la lista. El más reciente aparece primero. La fecha la pone el
+                                    servidor; la hora se muestra según la zona horaria de tu navegador.</li>
+                            </ol>
+                        </div>
+                        <form id="boardForm">
+                            <fieldset id="boardFields" disabled>
+                                <label for="boardAlias" class="form-label">Alias inventado (de 1 a 40
+                                    caracteres)</label><input id="boardAlias" class="form-control" maxlength="40" required autocomplete="off" aria-describedby="boardAlias-help">
+                                <p class="field-help" id="boardAlias-help">Por ejemplo, Bici azul. No escribas tu nombre
+                                    y apellidos.</p>
+                                <label for="boardMessage" class="form-label">Mensaje de práctica (de 1 a 500
+                                    caracteres)</label><textarea id="boardMessage" class="form-control" maxlength="500" required aria-describedby="boardMessage-help"></textarea>
+                                <p class="field-help" id="boardMessage-help">Escribe una frase ficticia o una idea que
+                                    hayas aprendido. No incluyas contraseñas ni datos personales.</p>
+                                <div id="boardCodeGroup" hidden>
+                                    <label for="boardCode">Código de aula (solo si lo pide esta conexión)</label><input id="boardCode" type="password" class="form-control" maxlength="100" autocomplete="off" aria-describedby="boardCode-help">
+                                    <p class="field-help" id="boardCode-help">Usa el código que te haya facilitado. No es la
+                                        contraseña de la base de datos ni debes publicarlo.</p>
+                                </div>
+                                <button class="btn btn-primary mt-3" type="submit">Guardar mensaje</button>
+                            </fieldset>
+                        </form>
+                        <button class="btn btn-outline-primary mt-3" id="boardRefresh" type="button">Actualizar
+                            mensajes</button>
+                        <ol id="boardMessages" class="list-group mt-3"></ol>
+                        <div class="lesson-intro">
+                            <h2 id="apartado-4">Comprueba que el mensaje sigue guardado</h2>
+                            <ol>
+                                <li>Después de verlo en la lista, pulsa <strong>Actualizar mensajes</strong>. Este botón
+                                    vuelve a pedir la lista al servidor; no envía otro mensaje.</li>
+                                <li>Recarga esta página del tablón. Tu mensaje debe seguir allí
+                                    si no ha quedado fuera de los diez más recientes.</li>
+                                <li>Si te lo indico, abre el mismo sitio en otro navegador. Verás la misma base
+                                    de datos, aunque sea una ventana nueva. Eso te ayuda a distinguir el almacenamiento
+                                    del servidor de lo que solo recuerda una pestaña.</li>
+                            </ol>
+                            <h2 id="apartado-5">Por qué pueden desaparecer mensajes antiguos</h2>
+                            <p>El tablón conserva solo diez. Cuando entra uno nuevo y la lista ya estaba llena, el
+                                servidor elimina el más antiguo. Si otros compañeros escriben, tu mensaje puede salir de
+                                la lista: no significa que hayas hecho mal la práctica. Si dos mensajes tienen la misma
+                                fecha, un número interno creciente, llamado <strong><a href="glosario.html#glosario-id">ID</a></strong>, permite ordenarlos.</p>
+                            <p>Para observar el límite con calma, sigue la actividad del tablón conmigo. Respeta
+                                los intervalos que indique el aviso: en WAMP hay que esperar diez segundos entre envíos
+                                de la misma sesión, y en Supabase hay otras esperas para evitar envíos masivos.</p>
+                            <details>
+                                <summary>Qué hacer si aparece un aviso o un error</summary>
+                                <ul>
+                                    <li><strong>Conexión no disponible.</strong> Anota la dirección y el aviso. Vuelve a consultar la lista más tarde.</li>
+                                    <li>
+                                        <strong>No se puede leer la lista:</strong> espera unos segundos y pulsa
+                                        Actualizar mensajes. Si persiste, avísame e indica qué dirección has
+                                        abierto.
+                                    </li>
+                                    <li>
+                                        <strong>Guardado no confirmado:</strong> actualiza la lista antes de reenviar.
+                                        El mensaje puede haberse guardado aunque la respuesta no haya llegado a tu
+                                        navegador.
+                                    </li>
+                                    <li>
+                                        <strong>Campos vacíos o texto demasiado largo:</strong> completa el alias o el
+                                        mensaje, o acorta el texto, y vuelve a enviarlo.
+                                    </li>
+                                    <li>
+                                        <strong>Espera o límite de envíos:</strong> deja pasar el tiempo indicado. No es
+                                        necesario cambiar de navegador para evitarlo.
+                                    </li>
+                                    <li>
+                                        <strong>Código incorrecto o aula cerrada:</strong> consúltame si está
+                                        abierta la práctica y cuál es el código actual.
+                                    </li>
+                                </ul>
+                                <p>Si Apache está parado, no recibirás una página nueva desde WAMP. Si Apache funciona
+                                    pero MySQL está parado, la guía puede abrirse y el tablón avisará de que no puede
+                                    acceder a los datos. Me encargaré de revisar los servicios cuando sea
+                                    necesario.</p>
+                            </details>
+                        </div>
+                    </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="glosario.html">Siguiente · Glosario →</a></nav></article></div></main>
+<footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
+<section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

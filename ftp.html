@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Copia una web al alojamiento · Guía de publicación web</title>
+<meta name="description" content="Aprende a distinguir la copia que editas en tu ordenador de la que verán los visitantes. Para hacer la transferencia necesitarás el acceso de prácticas que te facilite.">
+<link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/ftp.html">
+<meta property="og:title" content="Copia una web al alojamiento"><meta property="og:description" content="Aprende a distinguir la copia que editas en tu ordenador de la que verán los visitantes. Para hacer la transferencia necesitarás el acceso de prácticas que te facilite.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/ftp.html">
+<meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/vendor/bootstrap-icons.css">
+<link rel="stylesheet" href="css/aula.css">
+<script defer src="js/consent-ga4.js"></script>
+</head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Subir archivos</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html" aria-current="page">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html" aria-current="page">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="ftp" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Copia una web al alojamiento</h1><p class="intro">Aprende a distinguir la copia que editas en tu ordenador de la que verán los visitantes. Para hacer la transferencia necesitarás el acceso de prácticas que te facilite.</p></header><section class="worked"><h2>Antes de conectarte</h2><p>Extrae el ZIP. Dentro de <code>web</code> localiza <code>index.html</code>, <code>servicios.html</code> y la subcarpeta <code>api</code>. Antes de transferir archivos, comprueba el catálogo en tu <a href="wamp.html">VirtualHost de WAMP</a>. Conserva la misma estructura cuando copies el contenido de <code>web</code>.</p><div class="example-links"><a href="ejemplo/index.html">Ver la web del taller</a><a href="media/taller-del-barrio.zip" download>Descargar sus archivos (ZIP)</a></div></section><div>
+                        
+                        <h2 id="apartado-1">Qué significa subir una web</h2>
+                        <p>Subir archivos es copiarlos de tu ordenador a otro equipo. Un <strong><a href="glosario.html#glosario-alojamiento">alojamiento
+                                    web</a></strong> es el servicio que guarda los archivos de una web y los ofrece a
+                            los visitantes. La empresa o persona que lo facilita es el <strong>proveedor</strong>.</p>
+                        <p><strong>FileZilla Client</strong> es un programa para hacer esa copia. Muestra los archivos
+                            de tu ordenador en el panel local y los del servidor en el panel remoto. <em>Local</em>
+                            significa «en tu equipo»; <em>remoto</em>, «en el equipo al que te conectas».</p>
+                        <h2 id="apartado-2">FTP, FTPS y SFTP: tres formas de transferir</h2>
+                        <p>Un <strong><a href="glosario.html#glosario-protocolo">protocolo</a></strong> es
+                            un conjunto de reglas que siguen dos programas para comunicarse. No basta con elegir el
+                            nombre que prefieras: el alojamiento debe admitirlo.</p>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <caption>Comparación para elegir los datos correctos de la conexión</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Protocolo</th>
+                                        <th scope="col">Qué debes saber</th>
+                                        <th scope="col">Puerto habitual</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">FTP</th>
+                                        <td>Envía la información sin cifrar: alguien que intercepte la comunicación
+                                            podría leerla. No lo uses para datos sensibles.</td>
+                                        <td>21</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">FTPS</th>
+                                        <td>Es FTP con cifrado TLS. Cifrar significa transformar los datos para que no
+                                            puedan leerse directamente durante el viaje.</td>
+                                        <td>21 en modo explícito; confirma el modo con el proveedor.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">SFTP</th>
+                                        <td>Transfiere archivos mediante SSH, una forma de comunicación cifrada con un
+                                            servidor. Es distinto de FTPS.</td>
+                                        <td>22</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Un <strong><a href="glosario.html#glosario-protocolo">puerto</a></strong> es el
+                            número que permite dirigir la conexión al servicio adecuado del servidor. Usa el que te
+                            indiquen. No todos los alojamientos ofrecen SFTP y no hay una regla universal que haga un
+                            protocolo más rápido que otro.</p>
+                        <h2 id="apartado-3">Antes de abrir FileZilla</h2>
+                        <p>Necesitas la dirección del servidor, el protocolo, el puerto, tu usuario, el método de acceso
+                            y la carpeta donde debes dejar la web. Pídemelos o solicítalos al proveedor. La
+                            <strong>carpeta pública</strong> es la que el alojamiento utiliza para mostrar la web; puede
+                            llamarse <code>public_html</code>, <code>www</code>, <code>htdocs</code> o de otra manera.
+                        </p>
+                        <h2 id="transferencia">Haz la primera transferencia</h2>
+                        <ol>
+                            <li>Abre FileZilla Client. Si no está instalado, utiliza la descarga oficial de <a href="https://filezilla-project.org/">FileZilla</a> con mi ayuda.</li>
+                            <li>Abre <strong>Archivo → Gestor de sitios</strong> y pulsa <strong>Nuevo sitio</strong>.
+                                Escribe un nombre que te permita reconocer la conexión, por ejemplo «Web de prácticas».
+                            </li>
+                            <li>Rellena servidor, protocolo, puerto y usuario con los datos recibidos. No copies
+                                <em>tu-servidor.com</em> como si fuera una dirección real.</li>
+                            <li>Pulsa <strong>Conectar</strong>. Si aparece un certificado de FTPS o una huella de SFTP,
+                                compáralos con los datos facilitados. Son formas de comprobar a qué servidor te
+                                conectas; si no puedes verificarlos, pide ayuda antes de aceptar.</li>
+                            <li>En el panel local, abre tu carpeta de práctica. En el remoto, abre la carpeta pública
+                                indicada. Comprueba ambas rutas antes de copiar.</li>
+                            <li>Sube <code>index.html</code> y las carpetas que utiliza, como <code>css</code>,
+                                <code>js</code> e imágenes. La primera vez utiliza una carpeta de prácticas vacía. Si te
+                                pide sobrescribir algo que no reconoces, consúltame.</li>
+                            <li>Espera a que termine la cola de transferencias. Después abre en el navegador la
+                                dirección pública que te hayan facilitado: la dirección web puede ser distinta de la del
+                                servidor de transferencia.</li>
+                        </ol>
+                        <div class="lesson-result">
+                            <strong>Qué deberías observar</strong>
+                            <p>La página se abre desde su dirección pública y carga imágenes, estilos y navegación.
+                                Compara el contenido con tu copia local. Si algo falta, comprueba que has subido también
+                                sus carpetas y que los nombres coinciden.</p>
+                        </div>
+                        <h2 id="apartado-5">Si aparece un error</h2>
+                        <p><strong>404, no encontrado:</strong> el servidor no encuentra lo que has pedido. Revisa la
+                            dirección, el nombre del archivo y su carpeta. <strong>403, acceso denegado:</strong> el
+                            servidor no permite mostrar ese recurso. Puede faltar una página inicial o existir una regla
+                            de acceso, un problema de permisos o una restricción del alojamiento. Un
+                            <strong>permiso</strong> determina quién puede leer o cambiar un archivo. No cambies todos
+                            los permisos para probar: anota la dirección y el error y revisa la causa conmigo.
+                        </p>
+                        <p><strong>Importante:</strong> WAMP no instala por sí solo un servidor FTP. Para usar el tablón
+                            en tu mismo ordenador no necesitas FileZilla; utiliza la sección Servidor local.</p>
+                    </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="sitemap.html">Siguiente · Mapa del sitio →</a></nav></article></div></main>
+<footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
+<section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

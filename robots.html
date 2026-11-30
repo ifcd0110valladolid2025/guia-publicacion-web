@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Indica qué carpetas puede recorrer un buscador · Guía de publicación web</title>
+<meta name="description" content="Un robot de búsqueda es un programa que visita páginas siguiendo enlaces. Aquí escribirás un archivo de texto con instrucciones para esos programas y comprobarás a qué rutas se aplica cada línea.">
+<link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/robots.html">
+<meta property="og:title" content="Indica qué carpetas puede recorrer un buscador"><meta property="og:description" content="Un robot de búsqueda es un programa que visita páginas siguiendo enlaces. Aquí escribirás un archivo de texto con instrucciones para esos programas y comprobarás a qué rutas se aplica cada línea.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/robots.html">
+<meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/vendor/bootstrap-icons.css">
+<link rel="stylesheet" href="css/aula.css">
+<script defer src="js/consent-ga4.js"></script>
+<script defer src="js/script.js"></script>
+<script defer src="js/robots.js"></script>
+</head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Rastreo</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html" aria-current="page">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html" aria-current="page">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="robots" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Indica qué carpetas puede recorrer un buscador</h1><p class="intro">Un robot de búsqueda es un programa que visita páginas siguiendo enlaces. Aquí escribirás un archivo de texto con instrucciones para esos programas y comprobarás a qué rutas se aplica cada línea.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Una carpeta en preparación</h2><p>El taller prepara contenido en /pruebas/. Elige el asterisco en el formulario y escribe /pruebas/ en la ruta que se pide no rastrear. Añade la regla y genera el archivo. Disallow: /pruebas/ es la petición que leerá el robot.</p><a class="tool-link" href="#robotsForm">Crear una regla ↓</a></section><div>
+                                <div class="lesson-intro">
+                                    
+                                    <h2 id="apartado-1">Qué hace un robot de búsqueda</h2>
+                                    <p>Es un programa que recorre páginas y sigue enlaces para conocer su contenido. A
+                                        ese recorrido se le llama <strong>rastreo</strong>. <code>robots.txt</code> es
+                                        un archivo de texto con indicaciones para los robots que decidan respetarlas.
+                                    </p>
+                                    <p>Una regla como <code>Disallow: /pruebas/</code> pide no recorrer esa ruta.
+                                        <strong>No cierra la carpeta, no oculta archivos privados y no garantiza que una
+                                            dirección desaparezca de Google.</strong> Cualquier persona puede leer
+                                        robots.txt.</p>
+                                    <h2 id="apartado-2">Prueba estas tres líneas</h2>
+                                    <pre><code>User-agent: *
+Disallow: /pruebas/
+Allow: /pruebas/publica/</code></pre>
+                                    <ul>
+                                        <li>
+                                            <strong>User-agent</strong> indica a qué robot hablas. El asterisco
+                                            significa «todos los robots que sigan estas reglas».
+                                        </li>
+                                        <li>
+                                            <strong>Disallow</strong> pide no rastrear una ruta. Aquí, la carpeta de
+                                            pruebas.
+                                        </li>
+                                        <li>
+                                            <strong>Allow</strong> permite una ruta más concreta dentro de otra
+                                            restringida. Aquí, la parte pública del ejemplo.
+                                        </li>
+                                    </ul>
+                                    <h2 id="apartado-3">Qué debes hacer</h2>
+                                    <ol>
+                                        <li>Deja seleccionado el asterisco en Robot.</li>
+                                        <li>Escribe <code>/pruebas/</code> en Ruta que no se debe rastrear y
+                                            <code>/pruebas/publica/</code> en Excepción permitida. Deja vacía la
+                                            dirección del sitemap si todavía no tienes uno público.</li>
+                                        <li>Pulsa <strong>Añadir regla</strong> y después <strong>Generar
+                                                robots.txt</strong>. Compara el texto obtenido con las tres líneas del
+                                            ejemplo.</li>
+                                        <li>Pulsa <strong>Descargar</strong> si quieres conservarlo. Descárgalo a tu
+                                            carpeta de prácticas; no sustituye por sí solo las reglas de una web
+                                            publicada.</li>
+                                    </ol>
+                                    <details>
+                                        <summary>Si quiero que una página no salga en el buscador, ¿qué necesito?
+                                        </summary>
+                                        <p><strong><a href="glosario.html#glosario-noindex">noindex</a></strong> es una indicación para
+                                            pedir al buscador que no incluya una página en su catálogo. En una página
+                                            HTML se puede escribir
+                                            <code>&lt;meta name="robots" content="noindex"&gt;</code> dentro de
+                                            <code>&lt;head&gt;</code>, la parte del archivo que describe la página.
+                                            También puede enviarse una cabecera X-Robots-Tag, una información que añade
+                                            el servidor a su respuesta. Para leer noindex, el buscador debe poder
+                                            rastrear la página: bloquearla a la vez en robots.txt impide que vea esa
+                                            indicación.</p>
+                                        <p>Si el contenido debe ser privado, necesitas que el servidor compruebe quién
+                                            entra (<strong><a href="glosario.html#glosario-autenticacion">autenticación</a></strong>) y qué
+                                            puede consultar (<strong><a href="glosario.html#glosario-autorizacion">autorización</a></strong>). robots.txt
+                                            y noindex no sustituyen esas comprobaciones.</p>
+                                    </details>
+                                    <details>
+                                        <summary>¿Dónde se coloca robots.txt? ¿Qué pasa en GitHub Pages?</summary>
+                                        <p>Se coloca en la raíz del dominio: la dirección que termina directamente en
+                                            <code>/robots.txt</code>, sin la carpeta de un proyecto delante. El dominio
+                                            es el nombre del sitio en la dirección. También importan el protocolo (HTTP
+                                            o HTTPS) y el puerto usado.</p>
+                                        <p>En esta publicación, la dirección de la política sería
+                                            <code>https://ifcd0110valladolid2025.github.io/robots.txt</code>. Poner un
+                                            archivo en <code>/guia-publicacion-web/robots.txt</code> no lo convierte en
+                                            la política de ese dominio. Consúltame antes de publicarlo.</p>
+                                    </details>
+                                    <div class="lesson-result">
+                                        <strong>Qué deberías observar</strong>
+                                        <p>El texto contiene un grupo para el robot elegido y las rutas que has escrito.
+                                            La plantilla «Pedir no rastrear todo» sigue siendo una petición a robots; no
+                                            convierte la web en privada.</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h2 id="apartado-4">
+                                                    <i class="bi bi-plus-circle" aria-hidden="true"></i> Añadir regla
+                                                </h2>
+                                            </div>
+                                            <div class="card-body">
+                                                <form id="robotsForm">
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="robotsUserAgent">Robot al que se
+                                                            dirige la regla (User-agent)</label>
+                                                        <select class="form-select" id="robotsUserAgent" aria-describedby="robotsUserAgent-help">
+                                                            <option value="*">* (Todos los bots)</option>
+                                                            <option value="Googlebot">Googlebot</option>
+                                                            <option value="Bingbot">Bingbot</option>
+                                                            <option value="Slurp">Slurp (Yahoo)</option>
+                                                            <option value="DuckDuckBot">DuckDuckBot</option>
+                                                        </select>
+                                                        <p class="field-help" id="robotsUserAgent-help">Elige * para
+                                                            todos los robots que respeten robots.txt.</p>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="robotsDisallow">Ruta que no se
+                                                            debe rastrear (Disallow)</label>
+                                                        <input type="text" class="form-control" id="robotsDisallow" placeholder="/admin/" aria-describedby="robotsDisallow-help">
+                                                        <p class="field-help" id="robotsDisallow-help">Empieza por una
+                                                            barra. Ejemplo de práctica: /pruebas/.</p>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="robotsAllow">Excepción permitida
+                                                            (Allow, opcional)</label>
+                                                        <input type="text" class="form-control" id="robotsAllow" placeholder="/public/" aria-describedby="robotsAllow-help">
+                                                        <p class="field-help" id="robotsAllow-help">Una ruta más
+                                                            concreta dentro de la anterior. Ejemplo: /pruebas/publica/.
+                                                        </p>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="robotsSitemap">Dirección pública
+                                                            del sitemap (opcional)</label>
+                                                        <input type="url" class="form-control" id="robotsSitemap" placeholder="https://ejemplo.com/sitemap.xml" aria-describedby="robotsSitemap-help">
+                                                        <p class="field-help" id="robotsSitemap-help">Úsala cuando el
+                                                            sitemap esté publicado. Puedes dejarla vacía en esta
+                                                            práctica.</p>
+                                                    </div>
+                                                    <button type="submit" class="btn btn-primary">
+                                                        <i class="bi bi-plus-lg" aria-hidden="true"></i> Añadir regla
+                                                    </button>
+                                                </form>
+
+                                                <div class="mt-4">
+                                                    <h3>Plantillas predefinidas:</h3>
+                                                    <div class="d-grid gap-2">
+                                                        <button class="btn btn-outline-success btn-sm" type="button" data-action="cargarPlantillaRobots" data-template="allow">Permitir rastrear todo</button>
+                                                        <button class="btn btn-outline-warning btn-sm" type="button" data-action="cargarPlantillaRobots" data-template="admin">Pedir
+                                                            no rastrear la administración</button>
+                                                        <button class="btn btn-outline-danger btn-sm" type="button" data-action="cargarPlantillaRobots" data-template="private">Pedir no rastrear todo</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="card">
+                                            <div class="card-header d-flex justify-content-between">
+                                                <h2 id="apartado-5">
+                                                    <i class="bi bi-list-ul" aria-hidden="true"></i> Reglas añadidas
+                                                </h2>
+                                                <span class="badge bg-warning" id="robotsCount">0</span>
+                                            </div>
+                                            <div class="card-body">
+                                                <div id="robotsList" class="mb-3">
+                                                    <p class="text-muted">No hay reglas añadidas</p>
+                                                </div>
+                                                <div class="d-grid gap-2">
+                                                    <button class="btn btn-success" type="button" data-action="generarRobots">
+                                                        <i class="bi bi-gear" aria-hidden="true"></i> Generar Robots.txt
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-4" id="robotsOutput" hidden="">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h2>
+                                                    <i class="bi bi-code-slash" aria-hidden="true"></i> Robots.txt generado
+                                                </h2>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <button class="btn btn-outline-primary me-2" type="button" data-action="copiarRobots">
+                                                        <i class="bi bi-clipboard" aria-hidden="true"></i> Copiar
+                                                    </button>
+                                                    <button class="btn btn-outline-success" type="button" data-action="descargarRobots">
+                                                        <i class="bi bi-download" aria-hidden="true"></i> Descargar
+                                                    </button>
+                                                </div>
+                                                <textarea class="form-control" id="robotsTxt" rows="10" readonly aria-label="Contenido del archivo robots.txt generado"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="meta.html">Siguiente · Título y descripción →</a></nav></article></div><p id="toastMessage" class="feedback" role="status" aria-live="polite"></p></main>
+<footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
+<section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

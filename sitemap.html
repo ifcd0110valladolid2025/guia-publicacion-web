@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Prepara una lista de páginas · Guía de publicación web</title>
+<meta name="description" content="Un mapa del sitio, o sitemap, reúne direcciones para que un buscador pueda descubrirlas. Vas a generar el archivo y a reconocer en él cada dirección que hayas añadido.">
+<link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/sitemap.html">
+<meta property="og:title" content="Prepara una lista de páginas"><meta property="og:description" content="Un mapa del sitio, o sitemap, reúne direcciones para que un buscador pueda descubrirlas. Vas a generar el archivo y a reconocer en él cada dirección que hayas añadido.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/sitemap.html">
+<meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/vendor/bootstrap-icons.css">
+<link rel="stylesheet" href="css/aula.css">
+<script defer src="js/consent-ga4.js"></script>
+<script defer src="js/script.js"></script>
+<script defer src="js/sitemap.js"></script>
+</head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Mapa del sitio</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html" aria-current="page">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html" aria-current="page">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="sitemap" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Prepara una lista de páginas</h1><p class="intro">Un mapa del sitio, o sitemap, reúne direcciones para que un buscador pueda descubrirlas. Vas a generar el archivo y a reconocer en él cada dirección que hayas añadido.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Sigue una dirección</h2><p>Pulsa «Cargar ejemplos» para añadir las dos páginas del taller y después «Generar Sitemap». Busca la dirección que termina en /ejemplo/horario.html entre &lt;loc&gt; y &lt;/loc&gt;. Acabas de indicar dónde está la página del horario.</p><a class="tool-link" href="#sitemapForm">Añadir una dirección ↓</a></section><div>
+                                <div class="lesson-intro">
+                                    
+                                    <h2 id="apartado-1">Una lista de páginas para los buscadores</h2>
+                                    <p>Una <strong><a href="glosario.html#glosario-url">URL</a></strong> es la
+                                        dirección de una página, por ejemplo
+                                        <code>https://ejemplo.com/contacto.html</code>. Un <strong>sitemap</strong>, o
+                                        mapa del sitio, reúne direcciones en un archivo. Utiliza XML, un formato que
+                                        organiza datos con etiquetas como <code>&lt;loc&gt;</code>. No tienes que
+                                        escribirlo a mano: el generador lo prepara.</p>
+                                    <p>El buscador puede usar esa lista para descubrir páginas.
+                                        <strong>Descubrir</strong> una dirección no es lo mismo que
+                                        <strong>indexarla</strong> (incorporarla a su catálogo) ni que
+                                        <strong>posicionarla</strong> (mostrarla más arriba en los resultados). Un
+                                        sitemap no garantiza ninguna de esas decisiones.</p>
+                                    <h2 id="apartado-2">Qué debes hacer</h2>
+                                    <ol>
+                                        <li>Pulsa <strong>Cargar ejemplos</strong> y fíjate en las direcciones de la
+                                            lista. Usan el nombre local de nuestra práctica; no son páginas públicas
+                                            reales.</li>
+                                        <li>Pulsa <strong>Generar sitemap</strong>. En el cuadro inferior verás una
+                                            entrada <code>&lt;url&gt;</code> por cada dirección. Dentro,
+                                            <code>&lt;loc&gt;</code> contiene la dirección completa.</li>
+                                        <li>Para preparar el tuyo, elimina los ejemplos con el botón de papelera y añade
+                                            las direcciones reales de tu sitio, una por una. Todas deben pertenecer al
+                                            mismo sitio. Si lo preparas para Internet, usa direcciones públicas, no las
+                                            de WAMP.</li>
+                                        <li>Deja vacía la fecha si no sabes cuándo cambió de verdad la página. No uses
+                                            la fecha de hoy solo por estar generando el archivo.</li>
+                                        <li>Genera el resultado y pulsa <strong>Descargar</strong>. El archivo se llama
+                                            <code>sitemap.xml</code>. Si trabajas con ejemplos, guárdalo en tu carpeta
+                                            de prácticas; publicarlo será un paso posterior conmigo.</li>
+                                    </ol>
+                                    <p><strong>Sobre prioridad y frecuencia:</strong> son campos del formato del sitemap
+                                        que expresan importancia relativa y frecuencia prevista de cambios. Google los
+                                        ignora; no sirven para «subir puestos». Puedes dejar los valores del ejemplo
+                                        mientras aprendes.</p>
+                                    <div class="lesson-result">
+                                        <strong>Qué deberías observar</strong>
+                                        <p>En el archivo generado aparecen las mismas direcciones que has añadido. No
+                                            aparece lastmod, el dato de última modificación, cuando dejas la fecha
+                                            vacía. Descargar el archivo no lo sube a ningún servidor.</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h2 id="apartado-3">
+                                                    <i class="bi bi-plus-circle" aria-hidden="true"></i> Añadir URL
+                                                </h2>
+                                            </div>
+                                            <div class="card-body">
+                                                <form id="sitemapForm">
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="sitemapUrl">Dirección completa de
+                                                            la página (URL)</label>
+                                                        <input type="url" class="form-control" id="sitemapUrl" placeholder="http://guia-publicacion-web/" aria-describedby="sitemapUrl-help">
+                                                        <p class="field-help" id="sitemapUrl-help">Incluye http:// o
+                                                            https:// y usa el mismo sitio en todas las entradas.</p>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="sitemapPriority">Prioridad de
+                                                            esta página</label>
+                                                        <select class="form-select" id="sitemapPriority" aria-describedby="sitemapPriority-help">
+                                                            <option value="1.0">1.0 (Muy alta)</option>
+                                                            <option value="0.9">0.9 (Alta)</option>
+                                                            <option value="0.8" selected>0.8 (Media-alta)</option>
+                                                            <option value="0.7">0.7 (Media)</option>
+                                                            <option value="0.6">0.6 (Media-baja)</option>
+                                                            <option value="0.5">0.5 (Baja)</option>
+                                                        </select>
+                                                        <p class="field-help" id="sitemapPriority-help">Valor relativo
+                                                            dentro del sitio. Google no utiliza este dato.</p>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="sitemapFreq">Frecuencia prevista
+                                                            de cambios</label>
+                                                        <select class="form-select" id="sitemapFreq" aria-describedby="sitemapFreq-help">
+                                                            <option value="daily">Diariamente</option>
+                                                            <option value="weekly" selected>Semanalmente</option>
+                                                            <option value="monthly">Mensualmente</option>
+                                                            <option value="yearly">Anualmente</option>
+                                                        </select>
+                                                        <p class="field-help" id="sitemapFreq-help">Estimación del
+                                                            formato; Google no la utiliza.</p>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="sitemapDate">Fecha real de la
+                                                            última modificación (opcional)</label>
+                                                        <input type="date" class="form-control" id="sitemapDate" aria-describedby="sitemapDate-help">
+                                                        <p class="field-help" id="sitemapDate-help">Déjala vacía si no
+                                                            conoces una modificación real de esa página.</p>
+                                                    </div>
+                                                    <button type="submit" class="btn btn-primary">
+                                                        <i class="bi bi-plus-lg" aria-hidden="true"></i> Añadir URL
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="card">
+                                            <div class="card-header d-flex justify-content-between">
+                                                <h2 id="apartado-4">
+                                                    <i class="bi bi-list-ul" aria-hidden="true"></i> URLs añadidas
+                                                </h2>
+                                                <span class="badge bg-primary" id="sitemapCount">0</span>
+                                            </div>
+                                            <div class="card-body">
+                                                <div id="sitemapList" class="mb-3">
+                                                    <p class="text-muted">No hay URLs añadidas</p>
+                                                </div>
+                                                <div class="d-grid gap-2">
+                                                    <button class="btn btn-warning" type="button" data-action="cargarEjemplosMapaSitio">
+                                                        <i class="bi bi-download" aria-hidden="true"></i> Cargar ejemplos
+                                                    </button>
+                                                    <button class="btn btn-success" type="button" data-action="generarMapaSitio">
+                                                        <i class="bi bi-gear" aria-hidden="true"></i> Generar Sitemap
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-4" id="sitemapOutput" hidden="">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h2>
+                                                    <i class="bi bi-code-slash" aria-hidden="true"></i> Sitemap.xml generado
+                                                </h2>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <button class="btn btn-outline-primary me-2" type="button" data-action="copiarMapaSitio">
+                                                        <i class="bi bi-clipboard" aria-hidden="true"></i> Copiar
+                                                    </button>
+                                                    <button class="btn btn-outline-success" type="button" data-action="descargarMapaSitio">
+                                                        <i class="bi bi-download" aria-hidden="true"></i> Descargar
+                                                    </button>
+                                                </div>
+                                                <textarea class="form-control" id="sitemapXml" rows="10" readonly aria-label="Contenido del archivo sitemap.xml generado"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="robots.html">Siguiente · Rastreo →</a></nav></article></div><p id="toastMessage" class="feedback" role="status" aria-live="polite"></p></main>
+<footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
+<section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

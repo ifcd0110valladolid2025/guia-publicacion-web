@@ -1,0 +1,21 @@
+
+:root{color-scheme:light;--tinta:#15392c;--papel:#fff9e8;--acento:#873917}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:1.1rem/1.55 "Segoe UI",Arial,sans-serif}
+header{background:var(--tinta);color:#fff}
+.banda,main{max-width:65rem;margin:auto;padding:1rem clamp(1rem,5vw,3rem)}
+.banda,nav,.rutas,.filtros{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.banda{justify-content:space-between}.banda b{font: bold 1.5rem Georgia,serif}
+header a{color:white}nav a{padding:.35rem}nav [aria-current]{text-decoration-thickness:.19rem}
+main{padding-block:clamp(2rem,6vw,4rem);min-height:75vh}h1,h2{font-family:Georgia,serif;line-height:1.07}
+h1{max-width:18ch;font-size:clamp(2.7rem,6vw,5rem);letter-spacing:-.04em;margin:.5rem 0 1rem}
+h2{font-size:1.55rem;margin:.45rem 0}.intro{max-width:57ch;font-size:1.2rem}
+.edicion{font-weight:700;color:var(--acento)}a{color:var(--acento);text-underline-offset:.18em}header a,header a:visited{color:white}
+.rutas a,button{padding:.6rem 1rem;border:1px solid var(--tinta);font-weight:600;background:white;color:var(--tinta)}
+.rutas a:first-child{background:var(--tinta);color:white}
+.filtros{align-items:end}.filtros label{display:grid;gap:.25rem;font-weight:650}input,select,button{font:inherit;max-width:100%}input,select{padding:.5rem;border:1px solid #526358;background:white;color:var(--tinta)}
+#fuente{margin:2rem 0 .6rem;padding:.8rem 1rem;border-left:5px solid var(--tinta);background:#e3edd4;font-weight:650}
+#consulta{min-height:1.5em}#resultados article{padding:1rem 0;border-top:1px solid #94a397}#resultados p{max-width:62ch}
+dt{font-weight:bold}dd{margin:0 0 .65rem}table{width:100%;max-width:41rem;border-collapse:collapse}th,td,caption{text-align:left;padding:.55rem;border-bottom:1px solid #a4b2a4}caption{font-weight:700}
+footer{border-top:1px solid #94a397} :focus-visible{outline:3px solid #056793;outline-offset:3px}.salto{position:absolute;left:-100vw;background:white;padding:.6rem}.salto:focus{left:0}
+[hidden]{display:none!important} @media(max-width:550px){.filtros{display:grid}.banda{gap:.5rem}.rutas{align-items:stretch}h1{font-size:2.7rem}}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Encuentra los archivos de tu web · Guía de publicación web</title>
+<meta name="description" content="Aprende a leer una ruta y a reconocer qué archivos contiene una carpeta antes de copiarla a un servidor. Usarás PowerShell, la ventana de Windows en la que puedes escribir instrucciones.">
+<link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/comandos.html">
+<meta property="og:title" content="Encuentra los archivos de tu web"><meta property="og:description" content="Aprende a leer una ruta y a reconocer qué archivos contiene una carpeta antes de copiarla a un servidor. Usarás PowerShell, la ventana de Windows en la que puedes escribir instrucciones.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/comandos.html">
+<meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/vendor/bootstrap-icons.css">
+<link rel="stylesheet" href="css/aula.css">
+<script defer src="js/consent-ga4.js"></script>
+</head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Carpetas y terminal</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html" aria-current="page">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html" aria-current="page">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="comandos" class="chapter"><header class="chapter-head"><p class="kicker">Preparar la web</p><h1>Encuentra los archivos de tu web</h1><p class="intro">Aprende a leer una ruta y a reconocer qué archivos contiene una carpeta antes de copiarla a un servidor. Usarás PowerShell, la ventana de Windows en la que puedes escribir instrucciones.</p></header><section class="worked"><h2>En tu carpeta de práctica</h2><p>Descarga el archivo ZIP del taller y elige «Extraer todo» en el Explorador de archivos. Entra en la subcarpeta web, escribe powershell en la barra de direcciones y pulsa Intro. En la ventana que se abre, escribe Get-ChildItem y pulsa Intro. Busca index.html y horario.html en la lista.</p><div class="example-links"><a href="ejemplo/index.html">Ver la web del taller</a><a href="media/taller-del-barrio.zip" download>Descargar sus archivos (ZIP)</a></div></section><div>
+                        
+                        <h2 id="apartado-1">Primero identifica la ventana</h2>
+                        <p>En Windows puedes utilizar <strong><a href="glosario.html#glosario-cmd">CMD</a></strong>, también llamado Símbolo del sistema, o
+                            <strong><a href="glosario.html#glosario-powershell">PowerShell</a></strong>.
+                            En Linux es frecuente <strong><a href="glosario.html#glosario-bash">Bash</a></strong>. Son intérpretes: leen lo que escribes y
+                            ejecutan la instrucción. No todos entienden los mismos comandos.</p>
+                        <p>Para esta primera práctica abre <strong>PowerShell sin administrador</strong>. Usa tu carpeta
+                            de Documentos o una carpeta de trabajo que te haya indicado. Un
+                            <strong>directorio</strong> es otra forma de llamar a una carpeta; la <strong>ruta</strong>
+                            indica dónde está.</p>
+                        <h2 id="apartado-2">Haz una práctica que puedas reconocer</h2>
+                        <ol>
+                            <li>Escribe <code>Get-Location</code> y pulsa Intro. Verás la ruta de la carpeta en la que
+                                estás trabajando.</li>
+                            <li>Escribe <code>Get-ChildItem</code> y pulsa Intro. Verás los archivos y carpetas de ese
+                                lugar.</li>
+                            <li>Si todavía no existe una carpeta con ese nombre, escribe
+                                <code>New-Item -ItemType Directory -Name practica-publicacion</code>. Si ya existe,
+                                conserva la carpeta y utiliza otro nombre para tu ensayo.</li>
+                            <li>Escribe <code>Set-Location practica-publicacion</code> y después
+                                <code>Get-Location</code>. Ahora la ruta debe terminar en el nombre de la carpeta nueva.
+                            </li>
+                            <li>Vuelve a la carpeta anterior con <code>Set-Location ..</code>. Los dos puntos
+                                representan la carpeta superior.</li>
+                        </ol>
+                        <div class="lesson-result">
+                            <strong>Qué deberías observar</strong>
+                            <p>Has creado una carpeta de prácticas y puedes reconocer su ruta. No has cambiado usuarios,
+                                servicios ni permisos del sistema.</p>
+                        </div>
+                        <h2 id="apartado-3">Referencia para comparar, no para mezclar</h2>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <caption>Instrucciones básicas según el intérprete</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Tarea</th>
+                                        <th scope="col">PowerShell</th>
+                                        <th scope="col">CMD</th>
+                                        <th scope="col">Bash en Linux</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Mostrar dónde estás</th>
+                                        <td><code>Get-Location</code></td>
+                                        <td><code>cd</code></td>
+                                        <td><code>pwd</code></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Listar archivos</th>
+                                        <td><code>Get-ChildItem</code></td>
+                                        <td><code>dir</code></td>
+                                        <td><code>ls</code></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Crear una carpeta</th>
+                                        <td><code>New-Item -ItemType Directory -Name ensayo</code></td>
+                                        <td><code>mkdir ensayo</code></td>
+                                        <td><code>mkdir ensayo</code></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Entrar en ella</th>
+                                        <td><code>Set-Location ensayo</code></td>
+                                        <td><code>cd ensayo</code></td>
+                                        <td><code>cd ensayo</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <details>
+                            <summary>Qué son los permisos y por qué no debes cambiarlos para probar</summary>
+                            <p>Los permisos deciden quién puede leer, modificar o ejecutar un archivo. En Windows puedes
+                                consultarlos con <code>Get-Acl</code> en PowerShell o <code>icacls</code>. En Linux,
+                                <code>ls -l</code> los muestra. <code>chmod</code> modifica permisos y
+                                <code>chown</code> cambia el propietario en Linux: no son comandos propios de WAMP en
+                                Windows.</p>
+                            <p>En Linux puedes encontrar números como <strong>755</strong> o <strong>644</strong>:
+                                resumen los permisos del propietario, el grupo y las demás personas. No son valores que
+                                haya que aplicar siempre. <strong>777</strong> concede permisos muy amplios y no es una
+                                solución general a los errores. <strong>IIS_IUSRS</strong> es un grupo de IIS, otro
+                                servidor web de Windows; no debes utilizarlo como si fuera el grupo de WAMP.</p>
+                            <p>Gestionar servicios, usuarios o archivos del sistema puede requerir permiso de
+                                administrador. En esta guía no necesitas hacerlo para practicar estos comandos. Si una
+                                tarea del aula requiere esos permisos, consúltame; no intentes saltarte la
+                                restricción.</p>
+                        </details>
+                    </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="ftp.html">Siguiente · Subir archivos →</a></nav></article></div></main>
+<footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
+<section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

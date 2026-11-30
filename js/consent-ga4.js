@@ -1,96 +1,39 @@
+// La analítica opcional solo se carga tras aceptar en el alojamiento público.
 (() => {
-    const STORAGE_KEY = 'cookie_consent_choice';
-
+    const key = 'cookie_consent_choice';
     const banner = document.getElementById('cookie-banner');
-    const acceptBtn = document.getElementById('cookie-accept');
-    const rejectBtn = document.getElementById('cookie-reject');
-
-    function hideBanner() {
-        if (banner) {
-            banner.hidden = true;
+    const settings = document.getElementById('cookie-settings');
+    if (location.origin !== 'https://ifcd0110valladolid2025.github.io') return;
+    if (settings) settings.hidden = false;
+    let choice;
+    try { choice = localStorage.getItem(key); } catch {}
+    const id = 'G-DWB928WHXE';
+    function apply(value) {
+        choice = value;
+        const enabled = value === 'accepted';
+        window['ga-disable-' + id] = !enabled;
+        if (enabled && !window.gtag) {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+            window.gtag('js', new Date());
+            window.gtag('config', id);
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+            document.head.append(script);
+        } else if (window.gtag) {
+            window.gtag('consent','update',{analytics_storage: enabled ? 'granted' : 'denied'});
         }
+        banner.hidden = Boolean(value);
     }
-
-    function showBanner() {
-        if (banner) {
-            banner.hidden = false;
-        }
+    function save(value) {
+        try { localStorage.setItem(key, value); } catch {}
+        apply(value);
+        if (settings) settings.focus();
     }
-
-    function updateConsent(consentValue) {
-        if (typeof gtag === 'function') {
-            gtag('consent', 'update', {
-                analytics_storage: consentValue,
-                ad_storage: 'denied',
-                ad_user_data: 'denied',
-                ad_personalization: 'denied'
-            });
-        }
-    }
-
-    function setConsentGranted() {
-        updateConsent('granted');
-        localStorage.setItem(STORAGE_KEY, 'accepted');
-
-        if (typeof gtag === 'function') {
-            gtag('event', 'cookie_consent_update', {
-                consent_choice: 'accepted'
-            });
-        }
-
-        hideBanner();
-    }
-
-    function setConsentDenied() {
-        updateConsent('denied');
-        localStorage.setItem(STORAGE_KEY, 'rejected');
-
-        if (typeof gtag === 'function') {
-            gtag('event', 'cookie_consent_update', {
-                consent_choice: 'rejected'
-            });
-        }
-
-        hideBanner();
-    }
-
-    function resetCookieConsent() {
-        localStorage.removeItem(STORAGE_KEY);
-
-        updateConsent('denied');
-        showBanner();
-    }
-
-    function initConsentBanner() {
-        const savedChoice = localStorage.getItem(STORAGE_KEY);
-
-        if (savedChoice === 'accepted') {
-            updateConsent('granted');
-            hideBanner();
-            return;
-        }
-
-        if (savedChoice === 'rejected') {
-            updateConsent('denied');
-            hideBanner();
-            return;
-        }
-
-        showBanner();
-    }
-
-    if (acceptBtn) {
-        acceptBtn.addEventListener('click', setConsentGranted);
-    }
-
-    if (rejectBtn) {
-        rejectBtn.addEventListener('click', setConsentDenied);
-    }
-
-    document.addEventListener('DOMContentLoaded', initConsentBanner);
-
-    // Exponer funciones globales para poder usarlas desde otras páginas
-    window.resetCookieConsent = resetCookieConsent;
-    window.acceptCookieConsent = setConsentGranted;
-    window.rejectCookieConsent = setConsentDenied;
+    document.getElementById('cookie-accept').addEventListener('click', () => save('accepted'));
+    document.getElementById('cookie-reject').addEventListener('click', () => save('rejected'));
+    settings?.addEventListener('click', () => { banner.hidden = false; document.getElementById('cookie-reject').focus(); });
+    apply(['accepted','rejected'].includes(choice) ? choice : null);
 })();

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pon título a la página del taller · Guía de publicación web</title>
+<meta name="description" content="Aprende qué texto se ve en la pestaña del navegador y qué información puede usar un buscador para describir la página. Escribirás ambos textos y podrás compararlos con el código que los produce.">
+<link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/meta.html">
+<meta property="og:title" content="Pon título a la página del taller"><meta property="og:description" content="Aprende qué texto se ve en la pestaña del navegador y qué información puede usar un buscador para describir la página. Escribirás ambos textos y podrás compararlos con el código que los produce.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/meta.html">
+<meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/vendor/bootstrap-icons.css">
+<link rel="stylesheet" href="css/aula.css">
+<script defer src="js/consent-ga4.js"></script>
+<script defer src="js/script.js"></script>
+<script defer src="js/meta.js"></script>
+</head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Título y descripción</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html" aria-current="page">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html" aria-current="page">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="meta" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Pon título a la página del taller</h1><p class="intro">Aprende qué texto se ve en la pestaña del navegador y qué información puede usar un buscador para describir la página. Escribirás ambos textos y podrás compararlos con el código que los produce.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Del formulario al código</h2><p>Escribe «Horario del taller» en Título y «Reparamos bicicletas los sábados de 10 a 13 h» en Descripción. Genera el código. La frase corta aparece dentro de &lt;title&gt; y la explicación dentro de la etiqueta de descripción.</p><div class="example-links"><a href="ejemplo/index.html">Ver la web del taller</a><a href="media/taller-del-barrio.zip" download>Descargar sus archivos (ZIP)</a></div><a class="tool-link" href="#metaForm">Escribir las etiquetas ↓</a></section><div>
+                                <div class="lesson-intro">
+                                    
+                                    <h2 id="apartado-1">Describir una página sin cambiar su contenido</h2>
+                                    <p>Las <strong>etiquetas</strong> son instrucciones entre signos
+                                        <code>&lt; &gt;</code> del lenguaje HTML. Algunas describen la página: su
+                                        título, su resumen o la imagen que propones al compartirla. Se escriben dentro
+                                        de <code>&lt;head&gt;</code>, la zona de información del archivo, antes de
+                                        <code>&lt;body&gt;</code>, donde está el contenido visible.</p>
+                                    <p><strong><a href="glosario.html#glosario-posicionamiento">SEO</a></strong> es el trabajo de
+                                        facilitar que los buscadores comprendan una web y la presenten adecuadamente.
+                                        Estas etiquetas ayudan a describirla; no garantizan una posición en Google.</p>
+                                    <h2 id="apartado-2">Empieza con una página de ejemplo</h2>
+                                    <ol>
+                                        <li>En «Título de la página» escribe <strong>Horario del taller</strong>. En «Descripción de la página» escribe <strong>Reparamos bicicletas los sábados de 10 a 13 h</strong>.</li><li>Para ensayar la dirección principal, escribe <code>https://ejemplo.com/horario.html</code>. Es una dirección inventada. Cuando publiques, usarás la dirección real de la página.</li><li>Pulsa «Generar etiquetas HTML». En el código que aparece, localiza el título y la descripción. Puedes volver a cambiar un campo y generar otra vez para ver qué línea cambia.</li><li>Para ver el efecto en un archivo real, sigue la <a href="actividades.html#practica-meta">práctica Cambiar el título</a>. Harás el cambio en tu copia de <code>horario.html</code> y podrás comparar la pestaña con el encabezado visible.</li></ol>
+                                    <p>Unos 60 caracteres para el título y 160 para la descripción son orientaciones
+                                        para escribir con claridad, no límites técnicos universales. Los contadores te
+                                        ayudan a revisar la extensión.</p>
+                                    <details>
+                                        <summary>¿Qué escribo en los campos de redes sociales?</summary>
+                                        <p><strong><a href="glosario.html#glosario-open-graph">Open
+                                                    Graph</a></strong> y <strong><a href="glosario.html#glosario-open-graph">Twitter Cards</a></strong> son grupos de
+                                            etiquetas para proponer una tarjeta con título, resumen e imagen al
+                                            compartir un enlace. Rellénalos si quieres practicar esas tarjetas; no son
+                                            necesarios para el primer ejemplo. La dirección de imagen debe ser completa
+                                            y accesible. Al verla aquí, el navegador la solicita al servidor de esa
+                                            imagen.</p>
+                                        <p><strong>Palabras clave (keywords)</strong> es una etiqueta antigua que Google
+                                            no utiliza para posicionar. Puedes dejar ese campo vacío.
+                                            <strong>Autor</strong> identifica a quien firma el contenido; no mejora por
+                                            sí solo el posicionamiento.</p>
+                                    </details>
+                                    <div class="lesson-result">
+                                        <strong>Qué deberías observar</strong>
+                                        <p>El código reproduce tus datos dentro de las etiquetas adecuadas. Al
+                                            sustituirlas en tu HTML y abrir el archivo, el título aparece en la pestaña
+                                            del navegador; la descripción no se convierte en un párrafo visible de la
+                                            página.</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <form id="metaForm">
+                                            <div class="mb-3">
+                                                <label class="form-label" for="metaTitle">Título de la página</label>
+                                                <input type="text" class="form-control" id="metaTitle" aria-describedby="metaTitle-help">
+                                                <p class="field-help" id="metaTitle-help">Resume el contenido. Este
+                                                    texto aparece en la pestaña del navegador.</p>
+                                                <div class="form-text">Has escrito <span id="titleCount">0</span>
+                                                    caracteres (60 como referencia)</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="canonicalUrl">Dirección principal de la
+                                                    página (canónica)</label>
+                                                <input type="url" class="form-control" id="canonicalUrl" placeholder="https://www.tu-dominio.com/tu-pagina.html" aria-describedby="canonicalUrl-help">
+                                                <p class="field-help" id="canonicalUrl-help">Dirección completa que
+                                                    propones como preferida para ese contenido.</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="metaDescription">Descripción de la
+                                                    página</label>
+                                                <textarea class="form-control" id="metaDescription" rows="3" aria-describedby="metaDescription-help"></textarea>
+                                                <p class="field-help" id="metaDescription-help">Escribe un resumen breve
+                                                    y concreto de lo que encontrará el visitante.</p>
+                                                <div class="form-text">Has escrito <span id="descCount">0</span>
+                                                    caracteres (160 como referencia)</div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label" for="metaKeywords">Palabras clave (keywords,
+                                                    opcional)</label>
+                                                <input type="text" class="form-control" id="metaKeywords" placeholder="web, desarrollo, programación" aria-describedby="metaKeywords-help">
+                                                <p class="field-help" id="metaKeywords-help">Google no utiliza esta
+                                                    etiqueta para posicionar. Puedes dejarla vacía.</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="metaAuthor">Autor (opcional)</label>
+                                                <input type="text" class="form-control" id="metaAuthor" aria-describedby="metaAuthor-help">
+                                                <p class="field-help" id="metaAuthor-help">Persona o entidad que firma
+                                                    el contenido. Para practicar, usa un nombre ficticio.</p>
+                                            </div>
+
+                                            <h2 class="" id="apartado-3">Open Graph (Facebook/LinkedIn)</h2>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="ogTitle">Título al compartir (Open
+                                                    Graph)</label>
+                                                <input type="text" class="form-control" id="ogTitle" aria-describedby="ogTitle-help">
+                                                <p class="field-help" id="ogTitle-help">Texto que propones para la
+                                                    tarjeta del enlace.</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="ogDescription">Descripción al compartir
+                                                    (Open Graph)</label>
+                                                <textarea class="form-control" id="ogDescription" rows="2" aria-describedby="ogDescription-help"></textarea>
+                                                <p class="field-help" id="ogDescription-help">Resumen que acompaña al
+                                                    título de la tarjeta.</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="ogImage">Dirección completa de la
+                                                    imagen</label>
+                                                <input type="url" class="form-control" id="ogImage" aria-describedby="ogImage-help">
+                                                <p class="field-help" id="ogImage-help">Escribe la dirección de una
+                                                    imagen accesible, no una ruta de tu disco.</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="ogUrl">Dirección del enlace
+                                                    compartido</label>
+                                                <input type="url" class="form-control" id="ogUrl" aria-describedby="ogUrl-help">
+                                                <p class="field-help" id="ogUrl-help">La dirección completa de la página
+                                                    que describes.</p>
+                                            </div>
+
+                                            <h2 class="" id="apartado-4">Twitter Cards</h2>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="twitterCard">Formato de tarjeta en
+                                                    X</label>
+                                                <select class="form-select" id="twitterCard" aria-describedby="twitterCard-help">
+                                                    <option value="summary">Resumen con imagen pequeña</option>
+                                                    <option value="summary_large_image">Resumen con imagen grande
+                                                    </option>
+                                                </select>
+                                                <p class="field-help" id="twitterCard-help">Elige resumen con imagen
+                                                    pequeña o con imagen grande.</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="twitterTitle">Título de la tarjeta en
+                                                    X</label>
+                                                <input type="text" class="form-control" id="twitterTitle" aria-describedby="twitterTitle-help">
+                                                <p class="field-help" id="twitterTitle-help">Texto que propones al
+                                                    compartir el enlace en X.</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label" for="twitterDescription">Descripción de la
+                                                    tarjeta en X</label>
+                                                <textarea class="form-control" id="twitterDescription" rows="2" aria-describedby="twitterDescription-help"></textarea>
+                                                <p class="field-help" id="twitterDescription-help">Resumen del contenido
+                                                    de la página compartida.</p>
+                                            </div>
+
+                                            <button type="button" class="btn btn-primary" data-action="generarMeta">Generar etiquetas HTML</button>
+                                        </form>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h2 id="apartado-5">
+                                                    <i class="bi bi-eye" aria-hidden="true"></i> Vista previa Google
+                                                </h2>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="google-preview" id="googlePreview">
+                                                    <div class="google-title">Título de la página</div>
+                                                    <div class="google-url">https://ejemplo.com</div>
+                                                    <div class="google-description">Descripción de la página que
+                                                        aparecerá en los resultados de búsqueda.</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card mt-3">
+                                            <div class="card-header">
+                                                <h2>
+                                                    <i class="bi bi-facebook" aria-hidden="true"></i> Vista previa Open Graph (Facebook)
+                                                </h2>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="og-preview card flex-row">
+                                                    <img id="ogPreviewImage" src="media/images/publicacion-web.avif" class="og-image" alt="Imagen de ejemplo de la vista previa">
+                                                    <div class="og-content p-2">
+                                                        <small class="text-muted og-url" id="ogPreviewUrl">https://ejemplo.com/</small>
+                                                        <h3 class="og-title" id="ogPreviewTitle">Título que propones al
+                                                            compartir</h3>
+                                                        <p class="og-description" id="ogPreviewDescription">Aquí verás
+                                                            el resumen que escribas para compartir la página.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card mt-3">
+                                            <div class="card-header">
+                                                <h2>
+                                                    <i class="bi bi-twitter-x" aria-hidden="true"></i> Vista previa Twitter Card (X)
+                                                </h2>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="twitter-preview-card" id="twitterPreview">
+                                                    <div class="twitter-preview-image-container" id="twitterPreviewImageContainer">
+                                                        <img id="twitterPreviewImage" src="media/images/publicacion-web.avif" alt="Imagen de ejemplo de la vista previa">
+                                                    </div>
+                                                    <div class="twitter-preview-content">
+                                                        <h3 class="twitter-title" id="twitterPreviewTitle">Título de la
+                                                            tarjeta en X</h3>
+                                                        <p class="twitter-description" id="twitterPreviewDescriptionDisplay">Aquí verás el resumen
+                                                            que propongas para la tarjeta en X.</p>
+                                                        <small class="twitter-preview-url">https://ejemplo.com/pagina</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card mt-3" id="metaOutput" hidden="">
+                                            <div class="card-header">
+                                                <h2>
+                                                    <i class="bi bi-code-slash" aria-hidden="true"></i> Código HTML generado
+                                                </h2>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <button class="btn btn-outline-primary" type="button" data-action="copiarMeta">
+                                                        <i class="bi bi-clipboard" aria-hidden="true"></i> Copiar código
+                                                    </button>
+                                                </div>
+                                                <textarea class="form-control" id="metaHtml" rows="15" readonly aria-label="Etiquetas HTML generadas"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="actividades.html">Siguiente · Actividades guiadas →</a></nav></article></div><p id="toastMessage" class="feedback" role="status" aria-live="polite"></p></main>
+<footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
+<section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

@@ -1,4 +1,4 @@
+# Ejemplo didáctico. En Pages de proyecto este archivo no controla el dominio.
 User-agent: *
-Allow: /public/
-Disallow: /vscode/
+Disallow: /pruebas/
 Sitemap: https://ifcd0110valladolid2025.github.io/guia-publicacion-web/sitemap.xml
