@@ -39,7 +39,7 @@ function actualizarVistaGoogle() {
     const urlEl = document.getElementById('canonicalUrl');
 
     const titulo = tituloEl ? tituloEl.value || 'Título de la página' : 'Título de la página';
-    const descripcion = descEl ? descEl.value || 'Descripción de la página que aparecerá en los resultados de búsqueda.' : 'Descripción de la página que aparecerá en los resultados de búsqueda.';
+    const descripcion = descEl ? descEl.value || 'Aquí verás la descripción que escribas.' : 'Aquí verás la descripción que escribas.';
     const url = urlEl ? urlEl.value || 'https://ejemplo.com' : 'https://ejemplo.com';
 
     const vistaTitulo = document.querySelector('.google-title');
@@ -166,7 +166,7 @@ function generarMeta() {
     if (googleTitleEl) googleTitleEl.textContent = titulo || 'Título de la página';
     // Priorizamos la URL Canónica para la vista previa de Google
     if (googleUrlEl) googleUrlEl.textContent = canonicalUrl || 'https://ejemplo.com/';
-    if (googleDescEl) googleDescEl.textContent = descripcion || 'Descripción de la página que aparecerá en los resultados de búsqueda.';
+    if (googleDescEl) googleDescEl.textContent = descripcion || 'Aquí verás la descripción que escribas.';
 
     // Vista Previa Open Graph
     const ogPreviewTitleEl = document.getElementById('ogPreviewTitle');
@@ -186,10 +186,10 @@ function generarMeta() {
     const twitterPreviewImageContainerEl = document.getElementById('twitterPreviewImageContainer');
     const twitterPreviewCardEl = document.getElementById('twitterPreview'); // El div contenedor de la previsualización de Twitter Card
 
-    if (twitterPreviewTitleEl) twitterPreviewTitleEl.textContent = twitterTitulo || ogTitulo || titulo || 'Título de la tarjeta en X';
+    if (twitterPreviewTitleEl) twitterPreviewTitleEl.textContent = twitterTitulo || ogTitulo || titulo || 'Título de la tarjeta en X (antes Twitter)';
     // **CORRECCIÓN**: Usar twitterPreviewDescEl en lugar de twitterPreviewDescEl para actualizar el contenido de la descripción en la vista previa
     const twitterPreviewDescriptionElement = document.getElementById('twitterPreviewDescriptionDisplay');
-    if (twitterPreviewDescriptionElement) twitterPreviewDescriptionElement.textContent = twitterDescripcion || ogDescripcion || descripcion || 'Descripción de Twitter Card por defecto que aparecerá en X (Twitter).';
+    if (twitterPreviewDescriptionElement) twitterPreviewDescriptionElement.textContent = twitterDescripcion || ogDescripcion || descripcion || 'Aquí verás el resumen que propongas para la tarjeta en X (antes Twitter).';
 
 
     // Actualizar la imagen y el layout según el tipo de tarjeta
