@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Publicar una web, paso a paso · Guía de publicación web</title>
-<meta name="description" content="Guía de estudio del módulo MF0952_2 con una web de ejemplo, herramientas y prácticas acompañadas.">
+<title>Cómo publicar una página web paso a paso · MF0952_2</title>
+<meta name="description" content="Aprende a publicar una web con WAMP y FileZilla. Descarga el taller de bicicletas y practica con archivos, bases de datos y SEO en esta guía gratuita de MF0952_2.">
 <link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/">
-<meta property="og:title" content="Publicar una web, paso a paso"><meta property="og:description" content="Guía de estudio del módulo MF0952_2 con una web de ejemplo, herramientas y prácticas acompañadas.">
+<meta property="og:title" content="Cómo publicar una página web paso a paso · MF0952_2"><meta property="og:description" content="Aprende a publicar una web con WAMP y FileZilla. Descarga el taller de bicicletas y practica con archivos, bases de datos y SEO en esta guía gratuita de MF0952_2.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/">
 <meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
@@ -14,15 +14,41 @@
 <link rel="stylesheet" href="css/aula.css">
 <script defer src="js/consent-ga4.js"></script>
 <script defer src="js/entrada.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/",
+      "name": "Cómo publicar una página web paso a paso · MF0952_2",
+      "description": "Aprende a publicar una web con WAMP y FileZilla. Descarga el taller de bicicletas y practica con archivos, bases de datos y SEO en esta guía gratuita de MF0952_2.",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Profe Ricardo"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/#sitio",
+        "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/",
+        "name": "Guía de publicación web · MF0952_2",
+        "inLanguage": "es"
+      },
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
 </head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
-<nav aria-label="Navegación principal"><a aria-current="page" href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<header class="mast"><div class="wrap top"><a class="brand" href="./"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a aria-current="page" href="./">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
 <main id="contenido" tabindex="-1" class="wrap"><div class="cover"><div><p class="kicker">MF0952_2 / Guía de estudio</p>
 <h1>Publicar una web,<br><em>paso a paso.</em></h1>
-<p class="intro">Aquí aprenderás a publicar una web para que otras personas puedan visitarla. Empieza como visitante del taller de bicicletas. Después descargarás sus archivos, montarás tu copia en WAMP y comprobarás qué hace falta para que también funcionen las consultas a su base de datos.</p>
+<p class="intro">¿Cómo llega una web desde tu ordenador hasta el navegador de otra persona? Visita el taller de bicicletas, anota un precio y monta tu propia copia en WAMP. Cuando cambies ese precio, ¿qué verán los demás?</p>
 <div class="actions"><a class="primary" href="ejemplo/index.html">Visitar el taller de bicicletas →</a><a href="wamp.html">Montar mi copia en WAMP</a></div></div>
 <figure class="plate"><div class="mini-window"><div class="window-bar"><span aria-hidden="true">● ● ●</span> index.html</div><div class="mini-page"><span class="mini-label">Web de ejemplo</span><b>Taller<br>del barrio<span>.</span></b><p>Reparamos bicicletas los sábados.</p><a href="ejemplo/index.html">Visitar el taller <span aria-hidden="true">↗</span></a></div></div><figcaption>Prueba una consulta: busca «frenos», abre su ficha y anota el precio. Más adelante podrás cambiarlo en tu copia local.</figcaption></figure></div>
-<section class="ruta-publicacion"><h2>De visitante a responsable de la web</h2><ol><li><strong>Explora la web publicada.</strong> GitHub Pages entrega sus páginas. Al consultar servicios y horarios, el taller lee los registros de Supabase, la base de datos de Internet.</li><li><strong>Monta el taller en tu ordenador.</strong> Descarga el proyecto y sigue la práctica de WAMP. Apache entregará las páginas y PHP consultará tu base MySQL.</li><li><strong>Comprueba y publica.</strong> Cambia un precio local, compara las dos fichas y sigue los apartados de transferencia, títulos, rastreo y mapa del sitio para preparar tu publicación.</li></ol></section><section id="indice"><div class="index-title"><div><p class="kicker">Índice del módulo</p><h2>¿Qué quieres hacer?</h2></div><p>Si ya has visitado el taller, continúa por «Servidor local». Cuando busques una tarea concreta, utiliza este índice.</p></div><div class="directory"><section class="directory-group"><h3>Preparar la web</h3><a class="entry" href="wamp.html"><span><b>Servidor local</b><small>Comprueba qué servidor te enseña la web.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="comandos.html"><span><b>Carpetas y terminal</b><small>Lee una ruta y encuentra tus archivos.</small></span><span aria-hidden="true">↗</span></a></section><section class="directory-group"><h3>Publicar y describir</h3><a class="entry" href="ftp.html"><span><b>Subir archivos</b><small>Transfiere una carpeta con FileZilla.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="sitemap.html"><span><b>Mapa del sitio</b><small>Genera un archivo sitemap.xml.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="robots.html"><span><b>Rastreo</b><small>Escribe e interpreta un robots.txt.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="meta.html"><span><b>Título y descripción</b><small>Prepara las etiquetas de una página.</small></span><span aria-hidden="true">↗</span></a></section><section class="directory-group"><h3>Practicar y consultar</h3><a class="entry" href="actividades.html"><span><b>Actividades guiadas</b><small>Sigue cinco prácticas con resultados de ejemplo.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="tablon.html"><span><b>Tablón del aula</b><small>Guarda un mensaje y vuelve a leerlo.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="glosario.html"><span><b>Glosario</b><small>Busca términos y siglas del módulo.</small></span><span aria-hidden="true">↗</span></a></section></div></section></main>
+<section class="ruta-publicacion"><h2>De visitante a responsable de la web</h2><ol><li><strong>Explora la web publicada.</strong> GitHub Pages entrega sus páginas. Al consultar servicios y horarios, el taller lee los registros de Supabase, la base de datos de Internet.</li><li><strong>Monta el taller en tu ordenador.</strong> Descarga el proyecto y sigue la práctica de WAMP. Apache entregará las páginas y PHP consultará tu base MySQL.</li><li><strong>Comprueba y publica.</strong> Cambia un precio local, compara las dos fichas y sube los archivos con FileZilla. Después prepara el mapa del sitio, revisa el rastreo y escribe el título y la descripción de cada página.</li></ol></section><section id="indice"><div class="index-title"><div><p class="kicker">Índice del módulo</p><h2>¿Qué quieres hacer?</h2></div><p>Esta guía gratuita del módulo MF0952_2, Publicación de páginas web, forma parte del certificado IFCD0110, Confección y publicación de páginas web. Si ya has visitado el taller, continúa por «Servidor local» o elige la práctica que necesites.</p></div><div class="directory"><section class="directory-group"><h3>Preparar la web</h3><a class="entry" href="wamp.html"><span><b>Servidor local</b><small>Descubre qué servidor responde a tu navegador.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="comandos.html"><span><b>Carpetas y terminal</b><small>Lee una ruta y encuentra tus archivos.</small></span><span aria-hidden="true">↗</span></a></section><section class="directory-group"><h3>Publicar y describir</h3><a class="entry" href="ftp.html"><span><b>Subir archivos</b><small>Transfiere una carpeta con FileZilla.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="sitemap.html"><span><b>Mapa del sitio</b><small>Genera un archivo sitemap.xml.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="robots.html"><span><b>Rastreo</b><small>Escribe e interpreta un robots.txt.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="meta.html"><span><b>Título y descripción</b><small>Prepara las etiquetas de una página.</small></span><span aria-hidden="true">↗</span></a></section><section class="directory-group"><h3>Practicar y consultar</h3><a class="entry" href="actividades.html"><span><b>Actividades guiadas</b><small>Sigue cinco prácticas con resultados de ejemplo.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="tablon.html"><span><b>Tablón del aula</b><small>Guarda un mensaje y vuelve a leerlo.</small></span><span aria-hidden="true">↗</span></a><a class="entry" href="glosario.html"><span><b>Glosario</b><small>Busca términos y siglas del módulo.</small></span><span aria-hidden="true">↗</span></a></section></div></section></main>
 <footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
 <section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

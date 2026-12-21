@@ -1,23 +1,66 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Copia una web al alojamiento · Guía de publicación web</title>
-<meta name="description" content="Aprende a distinguir la copia que editas en tu ordenador de la que verán los visitantes. Para hacer la transferencia necesitarás el acceso de prácticas que te facilite.">
+<title>Cómo subir una web por FTP, FTPS o SFTP con FileZilla</title>
+<meta name="description" content="Conecta FileZilla al alojamiento, identifica la carpeta pública y comprueba la web desde el navegador. Aprende a investigar errores 403 y 404.">
 <link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/ftp.html">
-<meta property="og:title" content="Copia una web al alojamiento"><meta property="og:description" content="Aprende a distinguir la copia que editas en tu ordenador de la que verán los visitantes. Para hacer la transferencia necesitarás el acceso de prácticas que te facilite.">
+<meta property="og:title" content="Cómo subir una web por FTP, FTPS o SFTP con FileZilla"><meta property="og:description" content="Conecta FileZilla al alojamiento, identifica la carpeta pública y comprueba la web desde el navegador. Aprende a investigar errores 403 y 404.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/ftp.html">
 <meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
 <link rel="stylesheet" href="css/vendor/bootstrap-icons.css">
 <link rel="stylesheet" href="css/aula.css">
 <script defer src="js/consent-ga4.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/ftp.html",
+      "name": "Cómo subir una web por FTP, FTPS o SFTP con FileZilla",
+      "description": "Conecta FileZilla al alojamiento, identifica la carpeta pública y comprueba la web desde el navegador. Aprende a investigar errores 403 y 404.",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Profe Ricardo"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/#sitio",
+        "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/",
+        "name": "Guía de publicación web · MF0952_2",
+        "inLanguage": "es"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cómo subir una web por FTP, FTPS o SFTP con FileZilla",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/ftp.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
-<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
-<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Subir archivos</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html" aria-current="page">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html" aria-current="page">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="ftp" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Copia una web al alojamiento</h1><p class="intro">Aprende a distinguir la copia que editas en tu ordenador de la que verán los visitantes. Para hacer la transferencia necesitarás el acceso de prácticas que te facilite.</p></header><section class="worked"><h2>Antes de conectarte</h2><p>Extrae el ZIP. Dentro de <code>web</code> localiza <code>index.html</code>, <code>servicios.html</code> y la subcarpeta <code>api</code>. Antes de transferir archivos, comprueba el catálogo en tu <a href="wamp.html">VirtualHost de WAMP</a>. Conserva la misma estructura cuando copies el contenido de <code>web</code>.</p><div class="example-links"><a href="ejemplo/index.html">Ver la web del taller</a><a href="media/taller-del-barrio.zip" download>Descargar sus archivos (ZIP)</a></div></section><div>
+<header class="mast"><div class="wrap top"><a class="brand" href="./"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="./">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="./">Inicio</a> <span aria-hidden="true">/</span> Subir archivos</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html" aria-current="page">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html" aria-current="page">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="ftp" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Copia una web al alojamiento</h1><p class="intro">Tu copia del taller funciona en WAMP. ¿Cómo la verá alguien desde otro equipo? Con FileZilla vas a copiar los archivos al alojamiento y comprobar el resultado desde la dirección pública. Para conectarte necesitas los datos de acceso de prácticas.</p></header><section class="worked"><h2>Antes de conectarte</h2><p>Extrae el ZIP. Dentro de <code>web</code> localiza <code>index.html</code>, <code>servicios.html</code> y la subcarpeta <code>api</code>. Antes de transferir archivos, comprueba el catálogo en tu <a href="wamp.html">VirtualHost de WAMP</a>. Conserva la misma estructura cuando copies el contenido de <code>web</code>.</p><div class="example-links"><a href="ejemplo/index.html">Ver la web del taller</a><a href="media/taller-del-barrio.zip" download>Descargar sus archivos (ZIP)</a></div></section><div>
                         
                         <h2 id="apartado-1">Qué significa subir una web</h2>
                         <p>Subir archivos es copiarlos de tu ordenador a otro equipo. Un <strong><a href="glosario.html#glosario-alojamiento">alojamiento
@@ -110,7 +153,7 @@
                         <p>Que una web no se abra o que FileZilla no conecte no significa necesariamente que hayas cometido un error. El proveedor puede tener una incidencia temporal. Antes de modificar tus archivos, averigua dónde está el problema.</p>
                         <ol>
                             <li><strong>Comprueba la dirección y tu copia local.</strong> Revisa la URL, las rutas, las mayúsculas y minúsculas de los nombres y los archivos que faltan. Abre tu copia en local para comparar.</li>
-                            <li><strong>Comprueba el servicio.</strong> Consulta el <a href="https://status.infinityfree.com/" target="_blank" rel="noopener noreferrer">estado de InfinityFree</a> o el <a href="https://www.githubstatus.com/" target="_blank" rel="noopener noreferrer">estado de GitHub</a>. Distingue entre un fallo del alojamiento, de FTP o del despliegue. Una página de estado sin incidencias no garantiza que tu cuenta o tu sitio funcionen correctamente.</li>
+                            <li><strong>Comprueba el servicio.</strong> Si falla la conexión, consulta el estado de tu proveedor. Compara este <a href="https://status.infinityfree.com/" target="_blank" rel="noopener noreferrer">ejemplo de página de estado de un alojamiento</a> con el <a href="https://www.githubstatus.com/" target="_blank" rel="noopener noreferrer">estado de GitHub</a>. Distingue entre un fallo del alojamiento, de FTP o del despliegue. Una página de estado sin incidencias no garantiza que tu cuenta o tu sitio funcionen correctamente.</li>
                             <li><strong>Revisa la publicación.</strong> En FileZilla, consulta el registro de mensajes y las pestañas de transferencias fallidas y satisfactorias; comprueba la carpeta remota. En GitHub Pages, revisa el resultado del despliegue en Actions y la configuración de Settings → Pages.</li>
                             <li><strong>Comprueba la respuesta en el navegador.</strong> Pulsa F12, abre Red (Network) y recarga la página. Un 404 puede indicar una ruta incorrecta; un 403, una restricción de acceso; un 5xx, un problema al procesar la petición en el servidor. Ninguno de estos códigos identifica por sí solo la causa exacta.</li>
                             <li><strong>Decide qué hacer.</strong> Si hay una incidencia que afecta a tu servicio, conserva tu copia local y vuelve a comprobarlo cuando se resuelva. Si no la hay, revisa tu configuración, las rutas y los registros. No cambies permisos ni borres archivos sin conocer la causa.</li>
@@ -121,6 +164,8 @@
                         </div>
                         <p><strong>Importante:</strong> WAMP no instala por sí solo un servidor FTP. Para usar el tablón
                             en tu mismo ordenador no necesitas FileZilla; utiliza la sección Servidor local.</p>
-                    </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="sitemap.html">Siguiente · Mapa del sitio →</a></nav></article></div></main>
+                    </div><details><summary>¿En qué carpeta subo la web?</summary><p>Busca la carpeta pública que te haya indicado el proveedor. Antes de transferir nada, comprueba que corresponde a tu sitio. Copia el contenido de <code>web</code> para que <code>index.html</code> quede directamente en esa carpeta.</p></details>
+<details><summary>¿Por qué se ve la página sin estilos?</summary><p>Abre la pestaña Red del navegador y recarga la página. Si un archivo CSS devuelve un 404, compara su ruta con la del servidor, incluidas las mayúsculas. Puedes <a href="comandos.html">revisar la estructura local con PowerShell</a>.</p></details>
+<nav class="next" aria-label="Continuar"><a href="./#indice">← Índice del módulo</a> <a href="sitemap.html">Siguiente · Mapa del sitio →</a></nav></article></div></main>
 <footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
 <section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

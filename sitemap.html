@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Prepara una lista de páginas · Guía de publicación web</title>
-<meta name="description" content="Un mapa del sitio, o sitemap, reúne direcciones para que un buscador pueda descubrirlas. Vas a generar el archivo y a reconocer en él cada dirección que hayas añadido.">
+<title>Cómo crear un sitemap.xml para Google paso a paso</title>
+<meta name="description" content="Genera y descarga un sitemap XML de ejemplo. Comprueba qué URL incluye y aprende a preparar un mapa con las direcciones públicas de tu web.">
 <link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/sitemap.html">
-<meta property="og:title" content="Prepara una lista de páginas"><meta property="og:description" content="Un mapa del sitio, o sitemap, reúne direcciones para que un buscador pueda descubrirlas. Vas a generar el archivo y a reconocer en él cada dirección que hayas añadido.">
+<meta property="og:title" content="Cómo crear un sitemap.xml para Google paso a paso"><meta property="og:description" content="Genera y descarga un sitemap XML de ejemplo. Comprueba qué URL incluye y aprende a preparar un mapa con las direcciones públicas de tu web.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/sitemap.html">
 <meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
@@ -15,11 +15,54 @@
 <script defer src="js/consent-ga4.js"></script>
 <script defer src="js/script.js"></script>
 <script defer src="js/sitemap.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/sitemap.html",
+      "name": "Cómo crear un sitemap.xml para Google paso a paso",
+      "description": "Genera y descarga un sitemap XML de ejemplo. Comprueba qué URL incluye y aprende a preparar un mapa con las direcciones públicas de tu web.",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Profe Ricardo"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/#sitio",
+        "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/",
+        "name": "Guía de publicación web · MF0952_2",
+        "inLanguage": "es"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cómo crear un sitemap.xml para Google paso a paso",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/sitemap.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
-<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
-<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Mapa del sitio</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html" aria-current="page">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html" aria-current="page">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="sitemap" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Prepara una lista de páginas</h1><p class="intro">Un mapa del sitio, o sitemap, reúne direcciones para que un buscador pueda descubrirlas. Vas a generar el archivo y a reconocer en él cada dirección que hayas añadido.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Sigue una dirección</h2><p>Pulsa «Cargar ejemplos» para añadir las dos páginas del taller y después «Generar Sitemap». Busca la dirección que termina en /ejemplo/horario.html entre &lt;loc&gt; y &lt;/loc&gt;. Acabas de indicar dónde está la página del horario.</p><a class="tool-link" href="#sitemapForm">Añadir una dirección ↓</a></section><div>
+<header class="mast"><div class="wrap top"><a class="brand" href="./"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="./">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="./">Inicio</a> <span aria-hidden="true">/</span> Mapa del sitio</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html" aria-current="page">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html" aria-current="page">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="sitemap" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Prepara una lista de páginas</h1><p class="intro">Si publicas el horario del taller, ¿cómo puede descubrirlo un buscador? Crea un mapa del sitio con la portada y el horario. Después quita una de las páginas y fíjate en qué cambia en el archivo.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Sigue una dirección</h2><p>Pulsa «Cargar ejemplos» para añadir las dos páginas del taller y después «Generar Sitemap». Busca la dirección que termina en /ejemplo/horario.html entre &lt;loc&gt; y &lt;/loc&gt;. Acabas de indicar dónde está la página del horario.</p><a class="tool-link" href="#sitemapForm">Añadir una dirección ↓</a></section><div>
                                 <div class="lesson-intro">
                                     
                                     <h2 id="apartado-1">Una lista de páginas para los buscadores</h2>
@@ -167,6 +210,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="robots.html">Siguiente · Rastreo →</a></nav></article></div><p id="toastMessage" class="feedback" role="status" aria-live="polite"></p></main>
+                            </div><details><summary>¿Puedo enviar a Google el mapa que acabo de descargar?</summary><p>Los ejemplos apuntan al servidor local de la guía. Para publicar el mapa, sustituye esas direcciones por las URL públicas que quieres que aparezcan en las búsquedas. Comprueba que se abren desde otro equipo y revisa las <a href="robots.html">reglas de rastreo</a>. Incluir una URL en el mapa no garantiza su indexación.</p></details>
+<nav class="next" aria-label="Continuar"><a href="./#indice">← Índice del módulo</a> <a href="robots.html">Siguiente · Rastreo →</a></nav></article></div><p id="toastMessage" class="feedback" role="status" aria-live="polite"></p></main>
 <footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
 <section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

@@ -1,9 +1,9 @@
-Options -Indexes
+Options -Indexes -Includes -MultiViews
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule ^(?:server|sql|tests|scripts|docs|dist|\.git)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:server|sql|tests|scripts|docs|dist|test-results|node_modules|\.[^/]+)(?:/|$) - [F,L,NC]
 </IfModule>
-<FilesMatch "(?i)(^\.|\.(sql|md|log|bak)$|^package.*\.json$)">
+<FilesMatch "(?i)(^\.|\.(sql|md|log|bak|ini|yml|yaml|private\.php)$|^package.*\.json$)">
 Require all denied
 </FilesMatch>
 
@@ -12,4 +12,7 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Content-Security-Policy "frame-ancestors 'self'"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always unset X-Powered-By
+Header unset X-Powered-By
 </IfModule>

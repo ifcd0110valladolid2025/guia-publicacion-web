@@ -1,0 +1,13 @@
+# GitHub Pages sirve la guía estática. PHP y MySQL se usan solo en WAMP.
+exclude:
+  - api
+  - server
+  - sql
+  - scripts
+  - tests
+  - docs
+  - package-lock.json
+  - README.md
+  - node_modules
+  - dist
+  - test-results

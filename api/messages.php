@@ -45,11 +45,14 @@ try {
     if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') respond(403,['error'=>'Solicitud cruzada no autorizada.']);
     session_name('guia_board');
     session_set_cookie_params(['httponly'=>true,'samesite'=>'Strict','secure'=>str_starts_with($c['origin'],'https://'),'path'=>'/']);
-    ini_set('session.use_strict_mode','1'); session_start();
+    ini_set('session.use_only_cookies','1');
+    ini_set('session.use_strict_mode','1');
+    if (!session_start()) respond(503,['error'=>'No se ha podido iniciar la sesión del tablón.']);
     $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
     if ($method === 'POST') {
         if (!hash_equals($c['origin'],$origin) || !hash_equals($_SESSION['csrf'], $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '')) respond(403,['error'=>'Sesión caducada o solicitud no autorizada. Actualiza los mensajes.']);
-        if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) respond(415,['error'=>'Se requiere JSON.']);
+        $type = trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '', 2)[0]);
+        if (strcasecmp($type, 'application/json') !== 0) respond(415,['error'=>'Se requiere JSON.']);
         $raw = file_get_contents('php://input', false, null, 0, 4097);
         if (strlen($raw) > 4096) respond(413,['error'=>'Solicitud demasiado grande.']);
         try { $input = json_decode($raw,true,8,JSON_THROW_ON_ERROR); } catch (JsonException $e) { respond(400,['error'=>'JSON no válido.']); }

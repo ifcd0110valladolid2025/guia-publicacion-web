@@ -177,7 +177,10 @@ function generarMeta() {
     if (ogPreviewTitleEl) ogPreviewTitleEl.textContent = ogTitulo || titulo || 'Título que propones al compartir';
     if (ogPreviewDescEl) ogPreviewDescEl.textContent = ogDescripcion || descripcion || 'Descripción de Open Graph por defecto que aparecerá en Facebook o LinkedIn.';
     if (ogPreviewUrlEl) ogPreviewUrlEl.textContent = ogUrl || canonicalUrl || 'https://ejemplo.com/';
-    if (ogPreviewImageEl) ogPreviewImageEl.src = ogImagen || 'media/images/publicacion-web.avif';
+    // Conserva la URL escrita en el HTML generado, pero evita cargar imágenes HTTP.
+    const previewImage = ogImagen && new URL(ogImagen).protocol === 'https:'
+        ? ogImagen : 'media/images/publicacion-web.avif';
+    if (ogPreviewImageEl) ogPreviewImageEl.src = previewImage;
 
     // Vista Previa Twitter Card
     const twitterPreviewTitleEl = document.getElementById('twitterPreviewTitle');
@@ -199,11 +202,11 @@ function generarMeta() {
         twitterPreviewCardEl.classList.remove('summary'); //
 
         if (twitterCard === 'summary_large_image') {
-            twitterPreviewImageEl.src = twitterImage || 'media/images/publicacion-web.avif';
+            twitterPreviewImageEl.src = previewImage;
             // Para 'summary_large_image', la imagen ocupa todo el ancho y el texto va debajo
             // No se necesita añadir ninguna clase especial aquí, ya que el diseño por defecto del CSS es el de large_image.
         } else { // 'summary'
-            twitterPreviewImageEl.src = twitterImage || 'media/images/publicacion-web.avif';
+            twitterPreviewImageEl.src = previewImage;
             // Para 'summary', la imagen es pequeña y va junto al texto.
             twitterPreviewCardEl.classList.add('summary'); // Añadir la clase 'summary' al contenedor principal para activar el CSS
         }

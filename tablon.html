@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://bxzusrujgwfvzbvhcvmb.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Comprueba dónde se guarda un mensaje · Guía de publicación web</title>
-<meta name="description" content="Vas a escribir una frase, pedir al servidor que la guarde y volver a leerla después de recargar. Así distinguirás lo que está escrito en una página de los datos que conserva una base de datos.">
+<title>Cómo se guarda un mensaje con PHP y MySQL o Supabase</title>
+<meta name="description" content="Escribe un mensaje de prueba y recarga el tablón. Descubre qué cambia entre la guía local con PHP y MySQL y la versión de Internet con Supabase.">
 <link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/tablon.html">
-<meta property="og:title" content="Comprueba dónde se guarda un mensaje"><meta property="og:description" content="Vas a escribir una frase, pedir al servidor que la guarde y volver a leerla después de recargar. Así distinguirás lo que está escrito en una página de los datos que conserva una base de datos.">
+<meta property="og:title" content="Cómo se guarda un mensaje con PHP y MySQL o Supabase"><meta property="og:description" content="Escribe un mensaje de prueba y recarga el tablón. Descubre qué cambia entre la guía local con PHP y MySQL y la versión de Internet con Supabase.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/tablon.html">
 <meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
@@ -15,11 +15,54 @@
 <script defer src="js/consent-ga4.js"></script>
 <script defer src="js/board-config.js"></script>
 <script defer src="js/board.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/tablon.html",
+      "name": "Cómo se guarda un mensaje con PHP y MySQL o Supabase",
+      "description": "Escribe un mensaje de prueba y recarga el tablón. Descubre qué cambia entre la guía local con PHP y MySQL y la versión de Internet con Supabase.",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Profe Ricardo"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/#sitio",
+        "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/",
+        "name": "Guía de publicación web · MF0952_2",
+        "inLanguage": "es"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cómo se guarda un mensaje con PHP y MySQL o Supabase",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/tablon.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
-<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a aria-current="page" href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
-<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Tablón del aula</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html" aria-current="page">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html" aria-current="page">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="tablon" class="chapter"><header class="chapter-head"><p class="kicker">Practicar y consultar</p><h1>Comprueba dónde se guarda un mensaje</h1><p class="intro">Vas a escribir una frase, pedir al servidor que la guarde y volver a leerla después de recargar. Así distinguirás lo que está escrito en una página de los datos que conserva una base de datos.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Una prueba que puedes reconocer</h2><p>Si el aviso de conexión indica que puedes escribir, usa «Bici azul» como alias y «He encontrado el horario del sábado» como mensaje. Tras guardar, busca ambos textos juntos en la lista. Actualízala y vuelve a buscar la misma entrada con la misma fecha.</p><a class="tool-link" href="#boardStatus">Ver la conexión y escribir ↓</a></section><div>
+<header class="mast"><div class="wrap top"><a class="brand" href="./"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="./">Inicio</a><a href="actividades.html">Actividades</a><a aria-current="page" href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="./">Inicio</a> <span aria-hidden="true">/</span> Tablón del aula</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html" aria-current="page">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html" aria-current="page">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="tablon" class="chapter"><header class="chapter-head"><p class="kicker">Practicar y consultar</p><h1>Comprueba dónde se guarda un mensaje</h1><p class="intro">¿Qué pasa con un mensaje cuando recargas la página? Si el tablón está abierto, escribe una frase que puedas reconocer y recarga la página. Después comprueba de dónde ha recuperado el mensaje.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Una prueba que puedes reconocer</h2><p>Si el aviso de conexión indica que puedes escribir, usa «Bici azul» como alias y «He encontrado el horario del sábado» como mensaje. Tras guardar, busca ambos textos juntos en la lista. Actualízala y vuelve a buscar la misma entrada con la misma fecha.</p><a class="tool-link" href="#boardStatus">Ver la conexión y escribir ↓</a></section><div>
                         <div class="lesson-intro">
                             
                             <h2 id="apartado-1">Antes de escribir: qué es este tablón</h2>
@@ -43,7 +86,7 @@
                                     de la guía.</li>
                                 <li>Escribe un alias inventado en el primer campo y una frase de práctica en Mensaje.
                                     Ambos campos deben tener contenido.</li>
-                                <li>En la versión de Internet, usa el código de aula que te facilite y completa la comprobación CAPTCHA, que ayuda a distinguir a una persona de
+                                <li>En la versión de Internet, usa el código que has recibido en clase y completa la comprobación CAPTCHA, que ayuda a distinguir a una persona de
                                     un programa automático. Si no aparece esa petición en WAMP, no te falta ningún paso.
                                 </li>
                                 <li>Pulsa <strong>Guardar mensaje</strong> una vez y espera al aviso. No vuelvas a
@@ -125,6 +168,7 @@
                                     necesario.</p>
                             </details>
                         </div>
-                    </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="glosario.html">Siguiente · Glosario →</a></nav></article></div></main>
+                    </div><details><summary>¿Por qué no veo en Internet el mensaje de mi copia local?</summary><p>Si usas la guía en WAMP, PHP guarda el mensaje en MySQL. La guía publicada utiliza Supabase. Cada versión consulta su propia <a href="glosario.html#glosario-base-datos">base de datos</a>.</p></details>
+<nav class="next" aria-label="Continuar"><a href="./#indice">← Índice del módulo</a> <a href="glosario.html">Siguiente · Glosario →</a></nav></article></div></main>
 <footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
 <section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

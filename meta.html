@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Título y descripción</title>
-<meta name="description" content="Aprende qué texto se ve en la pestaña del navegador y qué información puede usar un buscador para describir la página. Escribirás ambos textos y podrás compararlos con el código que los produce.">
+<title>Cómo escribir el título y la metadescripción en HTML</title>
+<meta name="description" content="Crea las etiquetas title y meta description para el horario del taller. Comprueba el título en la pestaña del navegador y la descripción en el código HTML.">
 <link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/meta.html">
-<meta property="og:title" content="Título y descripción"><meta property="og:description" content="Aprende qué texto se ve en la pestaña del navegador y qué información puede usar un buscador para describir la página. Escribirás ambos textos y podrás compararlos con el código que los produce.">
+<meta property="og:title" content="Cómo escribir el título y la metadescripción en HTML"><meta property="og:description" content="Crea las etiquetas title y meta description para el horario del taller. Comprueba el título en la pestaña del navegador y la descripción en el código HTML.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/meta.html">
 <meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
@@ -15,11 +15,54 @@
 <script defer src="js/consent-ga4.js"></script>
 <script defer src="js/script.js"></script>
 <script defer src="js/meta.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/meta.html",
+      "name": "Cómo escribir el título y la metadescripción en HTML",
+      "description": "Crea las etiquetas title y meta description para el horario del taller. Comprueba el título en la pestaña del navegador y la descripción en el código HTML.",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Profe Ricardo"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/#sitio",
+        "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/",
+        "name": "Guía de publicación web · MF0952_2",
+        "inLanguage": "es"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cómo escribir el título y la metadescripción en HTML",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/meta.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="mast"><div class="wrap top"><a class="brand" href="index.html"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
-<nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
-<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> Título y descripción</nav><details class="mobile-index"><summary>Ver los temas de la guía</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html" aria-current="page">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html" aria-current="page">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="meta" class="chapter">
+<header class="mast"><div class="wrap top"><a class="brand" href="./"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="./">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="./">Inicio</a> <span aria-hidden="true">/</span> Título y descripción</nav><details class="mobile-index"><summary>Ver los temas de la guía</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html" aria-current="page">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html" aria-current="page">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="meta" class="chapter">
 <header class="chapter-head">
     <p class="kicker">Publicar y describir</p>
     <h1>Título y descripción</h1>
@@ -37,7 +80,7 @@
 
 <section class="lesson-intro" aria-labelledby="apartado-2">
     <h2 id="apartado-2">Del formulario al código</h2>
-    <p>El taller del ejemplo es un negocio ficticio de reparación de bicicletas, distinto del taller del curso.</p>
+    <p>Vuelve al taller de bicicletas. Imagina que alguien busca a qué hora puede llevar su bici el sábado. ¿Qué título le ayudaría a reconocer la página del horario?</p>
     <ol>
         <li>En <a href="#metaTitle">Título</a>, escribe <strong>Horario del taller</strong>.</li>
         <li>En <a href="#metaDescription">Descripción</a>, escribe <strong>Reparamos bicicletas los sábados de 10 a 13 h</strong>.</li>
@@ -115,7 +158,7 @@
                     imagen</label>
                 <input type="url" class="form-control" id="ogImage" aria-describedby="ogImage-help">
                 <p class="field-help" id="ogImage-help">Escribe la dirección de una
-                    imagen accesible, no una ruta de tu disco.</p>
+                    imagen pública con HTTPS. Al generar la vista previa, tu navegador solicitará la imagen al sitio que indiques.</p>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="ogUrl">Dirección del enlace
@@ -200,7 +243,7 @@
             </div>
             <div class="card-body">
                 <div class="og-preview card flex-row">
-                    <img id="ogPreviewImage" src="media/images/publicacion-web.avif" class="og-image" alt="Imagen de ejemplo de la vista previa">
+                    <img referrerpolicy="no-referrer" id="ogPreviewImage" src="media/images/publicacion-web.avif" class="og-image" alt="Imagen de ejemplo de la vista previa">
                     <div class="og-content p-2">
                         <small class="text-muted og-url" id="ogPreviewUrl">https://ejemplo.com/</small>
                         <h3 class="og-title" id="ogPreviewTitle">Título que propones al
@@ -221,7 +264,7 @@
             <div class="card-body">
                 <div class="twitter-preview-card" id="twitterPreview">
                     <div class="twitter-preview-image-container" id="twitterPreviewImageContainer">
-                        <img id="twitterPreviewImage" src="media/images/publicacion-web.avif" alt="Imagen de ejemplo de la vista previa">
+                        <img referrerpolicy="no-referrer" id="twitterPreviewImage" src="media/images/publicacion-web.avif" alt="Imagen de ejemplo de la vista previa">
                     </div>
                     <div class="twitter-preview-content">
                         <h3 class="twitter-title" id="twitterPreviewTitle">Título de la
@@ -259,6 +302,7 @@
     <p>Se escriben dentro de <code>&lt;head&gt;</code>, la zona de información del archivo, antes de <code>&lt;body&gt;</code>, donde está el contenido visible.</p>
     <p><strong><a href="glosario.html#glosario-posicionamiento">SEO</a></strong> es el trabajo de facilitar que los buscadores comprendan una web y la presenten adecuadamente. Estas etiquetas ayudan a describirla; no garantizan una posición en Google.</p>
 </details>
-<nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="actividades.html">Siguiente · Actividades guiadas →</a></nav></article></div><p id="toastMessage" class="feedback" role="status" aria-live="polite"></p></main>
+<details><summary>¿Por qué cambia la pestaña pero no el encabezado?</summary><p>El navegador toma el nombre de la pestaña de <code>&lt;title&gt;</code>. El encabezado visible está en el cuerpo de la página, normalmente en un <code>&lt;h1&gt;</code>. Abre el horario en dos pestañas y cambia solo el título de tu copia para ver la diferencia.</p></details>
+<nav class="next" aria-label="Continuar"><a href="./#indice">← Índice del módulo</a> <a href="actividades.html">Siguiente · Actividades guiadas →</a></nav></article></div><p id="toastMessage" class="feedback" role="status" aria-live="polite"></p></main>
 <footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
 <section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>

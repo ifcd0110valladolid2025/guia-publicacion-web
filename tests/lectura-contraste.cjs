@@ -54,7 +54,7 @@ async function auditContrast(page){return page.evaluate(()=>{
     }
     if(id==='meta'){
       await page.fill('#metaTitle','Taller de ejemplo');
-      await page.locator('[data-action=generarMeta]').click();
+      await page.locator('#generar-etiquetas').click();
     }
     if(id==='privacidad') await page.evaluate(()=>document.getElementById('cookie-banner').hidden=false);
     const result=await auditContrast(page);
