@@ -12,7 +12,7 @@ Esto no define todos los planes gratuitos. GitLab Pages también es estático. C
 
 ## Archivos y conexiones del proyecto
 
-index.html contiene una única interfaz; js/board.js elige el adaptador indicado en js/board-config.js para location.origin. El origen incluye protocolo, dominio y puerto. El mapa tiene una entrada WAMP para http://guia-publicacion-web y otra Supabase para https://ifcd0110valladolid2025.github.io. Una URL alternativa como localhost, un puerto distinto o HTTPS local necesita una entrada explícita.
+tablon.html contiene la interfaz del tablón; js/board.js elige el adaptador indicado en js/board-config.js para location.origin. El origen incluye protocolo, dominio y puerto. El mapa tiene una entrada WAMP para http://guia-publicacion-web y otra Supabase para https://ifcd0110valladolid2025.github.io. Una URL alternativa como localhost, un puerto distinto o HTTPS local necesita una entrada explícita.
 
 En WAMP, el adaptador llama a ./api/messages.php del mismo sitio. En Pages llama a las rutas REST de Supabase: lectura de board_messages y escritura mediante post_board_message. No hay enlaces de ejecución PHP en la versión publicada. Un fallo se muestra al usuario; no se envía el mensaje a otra base como alternativa.
 
@@ -23,7 +23,7 @@ Se guardan alias, texto, ID y fecha UTC del servidor. El navegador muestra la fe
 1. Accede al panel de Supabase con tu cuenta de administración y crea un proyecto nuevo en tu organización. Elige región y una contraseña de base de datos robusta. Esa contraseña es privada y no va al cliente ni a Git.
 2. Espera a que el proyecto esté disponible. Abre SQL Editor y ejecuta el contenido completo de sql/supabase.sql una vez en el proyecto nuevo. El script usa CREATE TABLE sin reemplazar tablas existentes para evitar sobrescrituras silenciosas. Si falla por objetos existentes, revisa el estado; no borres tablas a ciegas.
 3. Comprueba public.board_messages, el esquema board_private y la función public.post_board_message(text,text,text). La tabla pública tiene RLS habilitado y una única política de lectura. RLS significa seguridad por fila: limita qué filas puede usar cada rol. anon y authenticated pueden leer, pero no insertar, actualizar ni borrar directamente.
-4. Comprueba que EXECUTE sobre post_board_message solo se concede a authenticated. La función es SECURITY DEFINER, ejecuta con privilegios de su propietario y fija search_path vacío. Todas las tablas y funciones sensibles están cualificadas con su esquema. No concedas acceso cliente a board_private, a la secuencia ni a operaciones de escritura directa.
+4. Comprueba que EXECUTE sobre post_board_message solo se concede a authenticated. La función pública usa los permisos del invocador. Delega en board_rpc_private.post_board_message, cuyo propietario es board_writer. Este rol sin inicio de sesión usa políticas por fila y comprueba la sesión anónima mediante board_private.live_anonymous_session. Mantén ambos esquemas privados fuera de la API. Todas las tablas y funciones sensibles están cualificadas con su esquema. No concedas acceso cliente a board_private, a la secuencia ni a operaciones de escritura directa.
 5. En Authentication, habilita Allow anonymous sign-ins. No exige nombres, correo ni contraseña al alumno. Desactiva proveedores de correo que no vayas a utilizar. No se ha implementado envío de correos ni recuperación de cuentas.
 6. Crea un widget Cloudflare Turnstile para ifcd0110valladolid2025.github.io. En Supabase Auth activa la protección CAPTCHA y guarda allí su clave secreta. La site key del widget es pública; la secret key nunca debe aparecer en JavaScript.
 7. Revisa los límites de Auth: los inicios anónimos tienen un límite por IP, relevante cuando toda el aula comparte conexión. A fecha de consulta el valor por defecto documentado es 30 por hora. Planifica las sesiones y evita recargar repetidamente para crear usuarios anónimos nuevos. No desactives CAPTCHA para resolver el límite.
@@ -32,7 +32,7 @@ Se guardan alias, texto, ID y fecha UTC del servidor. El navegador muestra la fe
 
 ## Abrir y cerrar una sesión de aula
 
-El SQL deja la escritura cerrada. El docente abre una consulta privada del SQL Editor, genera por un medio seguro un código aleatorio de al menos 16 caracteres y ejecuta el ejemplo comentado al final de sql/supabase.sql, sustituyendo solo el código. La consulta calcula un hash bcrypt, fija un vencimiento de tres horas y reinicia los contadores. Ejecuta también la limpieza de board_private.throttle indicada allí. No guardes ni compartas esa consulta en Git, capturas o documentación pública.
+El SQL deja la escritura cerrada. El docente abre una consulta privada del SQL Editor, genera por un medio seguro un código aleatorio de al menos 16 caracteres y como máximo 72 bytes UTF-8 y ejecuta el ejemplo comentado al final de sql/supabase.sql, sustituyendo solo el código. La consulta calcula un hash bcrypt, fija un vencimiento de tres horas y reinicia los contadores. Ejecuta también la limpieza de board_private.throttle indicada allí. No guardes ni compartas esa consulta en Git, capturas o documentación pública.
 
 Entrega el código al grupo por un canal de aula. El alumno escribe alias, mensaje y código; completa CAPTCHA y pulsa Guardar mensaje. La primera escritura crea una sesión anónima; el token permanece solo en memoria. Al recargar o caducar la sesión debe repetir CAPTCHA. Los mensajes siguen en el servidor. No se usa localStorage ni IndexedDB para guardar mensajes.
 
@@ -56,11 +56,9 @@ Los proyectos gratuitos con poca actividad pueden pausarse tras una semana. Ante
 
 En Git entran HTML, CSS, JavaScript, PHP, esquemas SQL sin datos privados, ejemplos de configuración, pruebas y documentación técnica. Se excluyen secretos, archivos privados, volcados, registros y dist mediante .gitignore. Si un secreto ya estaba versionado, .gitignore no lo retira del historial: hay que revocarlo y tratar su retirada aparte.
 
-Publicar es una operación distinta. scripts/build-pages.mjs copia una lista cerrada a dist: index.html, css, js, media, public y sitemap.xml, además de .nojekyll. Comprueba antes de publicar que no hay PHP, SQL, pruebas, documentos internos ni credenciales. Los DOCX de esta entrega están fuera del repositorio y del artefacto. robots.txt de la carpeta del proyecto se conserva como ejemplo y se omite del artefacto: la política efectiva pertenece a la raíz del dominio github.io.
+En Settings → Pages se utiliza GitHub Actions. El flujo pages.yml comprueba PHP y JavaScript, genera dist y revisa las políticas de contenido, patrones de credenciales y los archivos del ZIP. Solo el trabajo de despliegue de main recibe permisos para publicar. El archivo robots.txt se conserva como ejemplo del proyecto. La política efectiva corresponde a la raíz del dominio.
 
-En este equipo no se ha hecho commit, push ni despliegue. La web publicada original respondió HTTP 200; GitHub informó de un workflow dinámico pages-build-deployment. No había workflows locales. El endpoint de configuración de Pages no fue accesible sin autorización administrativa, por lo que el propietario debe comprobar Settings → Pages y anotar rama y carpeta si usa publicación desde rama.
-
-La plantilla docs/pages-workflow.example.yml no está activa. Tras revisar los cambios, el propietario puede copiarla a .github/workflows/pages.yml, seleccionar GitHub Actions en Settings → Pages y ejecutarla manualmente. Construye dist y publica solo ese artefacto. No requiere un secreto de Supabase porque el navegador utiliza solo datos públicos; la contraseña de la base, service_role y la secret key de Turnstile permanecen fuera del repositorio. Antes de su primer despliegue revisa también los recursos de public y media que quieras hacer públicos.
+Si una comprobación falla, revisa el paso en Actions y corrige el origen antes de publicar. Para regenerar el ZIP usa python scripts/paquete-taller.py. Conserva las credenciales privadas fuera del repositorio y no incluyas copias de seguridad en los directorios públicos.
 
 ## Recuperar el funcionamiento
 

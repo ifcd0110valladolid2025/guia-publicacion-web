@@ -74,6 +74,7 @@ const url = file => new URL(file, root).href;
             await page.getByText('Origen de los datos por determinar.').waitFor();
         }
         await page.goto(url('tablon.html'));
+        assert(await page.locator('#boardPrivacy').isHidden());
         if (root.hostname === 'guia-publicacion-web') {
             await page.waitForFunction(() => !document.getElementById('boardFields').disabled);
             await page.getByRole('button',{name:'Actualizar mensajes'}).click();
@@ -114,6 +115,7 @@ const url = file => new URL(file, root).href;
             await route.fulfill({contentType:'text/javascript',body:"window.BOARD_CONFIG={origins:{'https://ifcd0110valladolid2025.github.io':{provider:'supabase',url:'',publicKey:'',captchaSiteKey:''}}};"});
         });
         await page.goto(hosted+'tablon.html');
+        assert(await page.locator('#boardPrivacy').isVisible());
         await page.waitForFunction(()=>document.getElementById('boardStatus').textContent.includes('Supabase no está configurado'));
         assert(await page.locator('#cookie-banner').isVisible());
         await page.locator('#cookie-reject').click();

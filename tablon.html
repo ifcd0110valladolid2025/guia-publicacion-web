@@ -96,6 +96,7 @@
                             </ol>
                         </div>
                         <form id="boardForm">
+                            <p id="boardPrivacy" class="lesson-result" hidden><strong>Cualquier persona puede leer este mensaje en Internet.</strong> El código de aula sirve para escribir. Usa un alias y datos ficticios. El tablón conserva los diez últimos mensajes. <a href="public/politica-privacidad.html">Consulta la política de privacidad</a>.</p>
                             <fieldset id="boardFields" disabled>
                                 <label for="boardAlias" class="form-label">Alias inventado (de 1 a 40
                                     caracteres)</label><input id="boardAlias" class="form-control" maxlength="40" required autocomplete="off" aria-describedby="boardAlias-help">
@@ -106,7 +107,7 @@
                                 <p class="field-help" id="boardMessage-help">Escribe una frase ficticia o una idea que
                                     hayas aprendido. No incluyas contraseñas ni datos personales.</p>
                                 <div id="boardCodeGroup" hidden>
-                                    <label for="boardCode">Código de aula (solo si lo pide esta conexión)</label><input id="boardCode" type="password" class="form-control" maxlength="100" autocomplete="off" aria-describedby="boardCode-help">
+                                    <label for="boardCode">Código de aula (solo si lo pide esta conexión)</label><input id="boardCode" type="password" class="form-control" maxlength="72" autocomplete="off" aria-describedby="boardCode-help">
                                     <p class="field-help" id="boardCode-help">Usa el código que te haya facilitado. No es la
                                         contraseña de la base de datos ni debes publicarlo.</p>
                                 </div>

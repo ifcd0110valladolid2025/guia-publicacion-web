@@ -1,6 +1,6 @@
 # Guía de publicación web
 
-Aplicación docente existente con HTML, CSS y JavaScript sin compilación. Abre `http://guia-publicacion-web/` en WAMP. El tablón utiliza PHP y MySQL en ese origen. En GitHub Pages utiliza la API de Supabase cuando se configure; las bases son independientes.
+Aplicación docente existente con HTML, CSS y JavaScript sin compilación. Abre `http://guia-publicacion-web/` en WAMP. El tablón utiliza PHP y MySQL en ese origen. En GitHub Pages utiliza la API de Supabase en la web publicada; las bases son independientes.
 
 ## Estructura real
 
@@ -27,7 +27,7 @@ No hay `package.json`, `vite.config.js`, `main.js` ni `style.css` en la raíz. E
 4. MySQL local está configurado en 3306 y MariaDB en 3307. El código probado utiliza MySQL 8.0.31, PDO MySQL y mbstring, con PHP 8.1.13 de Apache. No implica que esas versiones antiguas sean recomendaciones actuales; no se han actualizado servicios globales.
 5. Abre la página Tablón. Guarda un alias y un mensaje ficticio. Actualiza y comprueba el registro en phpMyAdmin.
 
-La instalación de esta entrega ha creado únicamente `guia_tablon`, `guia_app` y el archivo privado externo. No utiliza root desde la aplicación. No se modificaron otras bases ni configuración global de WAMP. La aplicación limita cada sesión a un envío cada diez segundos y el aula a sesenta envíos por minuto. No es una defensa completa frente a abuso deliberado: conserva el acceso local del VirtualHost y no lo expongas a Internet como servicio público sin revisar su seguridad.
+La instalación de esta entrega ha creado únicamente `guia_tablon`, `guia_app` y el archivo privado externo. No utiliza root desde la aplicación. En Apache, mod_headers permite aplicar las cabeceras definidas en .htaccess. La aplicación limita cada sesión a un envío cada diez segundos y el aula a sesenta envíos por minuto. No es una defensa completa frente a abuso deliberado: conserva el acceso local del VirtualHost y no lo expongas a Internet como servicio público sin revisar su seguridad.
 
 ## Supabase y publicación
 
@@ -37,11 +37,12 @@ Para preparar el artefacto local, con Node 22 o posterior:
 
 ```powershell
 node scripts/build-pages.mjs
+python -I scripts/verificar-pages.py
 ```
 
-No ejecuta PHP, no conecta a Supabase y no publica nada. `dist/` incluye solo el sitio estático. Excluye API, SQL, pruebas, documentación interna, configuración privada y robots.txt de proyecto. `.gitignore` no determina qué publica Pages: no publiques la raíz completa del repositorio con archivos internos.
+El flujo `.github/workflows/pages.yml` valida el código y el contenido de `dist/`. Las solicitudes de cambios solo ejecutan las comprobaciones. En main se publica únicamente el artefacto validado. La plantilla antigua de docs no interviene.
 
-El repositorio no contenía `.github/workflows`. La consulta de GitHub mostró el workflow dinámico `pages-build-deployment`; el ajuste privado de Pages no pudo leerse (404 sin autenticación de administración). La web publicada respondió HTTP 200. El propietario debe comprobar Settings → Pages antes de cambiar el origen. La plantilla `docs/pages-workflow.example.yml` está inactiva y solo propone ejecución manual si el propietario la copia y configura. No se ha ejecutado, hecho commit, push ni desplegado.
+La comprobación independiente del despliegue en `.github/workflows/supabase.yml` consulta el catálogo y el horario con la clave publicable. No escribe datos. Revisa sus resultados en Actions.
 
 ## Pruebas
 

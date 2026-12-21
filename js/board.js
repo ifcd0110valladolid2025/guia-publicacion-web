@@ -60,7 +60,7 @@ function supabaseProvider(c) {
     async list() { return jsonRequest(`${c.url}/rest/v1/board_messages?select=id,alias,message,created_at&order=id.desc&limit=10`, { headers: { apikey: c.publicKey }, cache: 'no-store' }); },
     async insert(alias, message) {
       const code = document.getElementById('boardCode').value;
-      if (code.length < 16) throw new Error('Introduce el código de aula (al menos 16 caracteres) que te haya facilitado.');
+      if ([...code].length < 16 || new TextEncoder().encode(code).length > 72) throw new Error('Revisa el código de aula. Debe tener al menos 16 caracteres y ocupar como máximo 72 bytes.');
       if (!accessToken || Date.now() >= expires) {
         if (!captchaToken) throw new Error('Completa CAPTCHA antes de guardar.');
         let auth;
@@ -104,7 +104,7 @@ form.addEventListener('submit', async e => {
   const message = document.getElementById('boardMessage').value.trim();
   if (!alias || !message || [...alias].length > 40 || [...message].length > 500) { say('Escribe un alias de 1 a 40 caracteres y un mensaje de 1 a 500.'); return; }
   busy = true; fields.disabled = true;
-  try { await provider.insert(alias,message); document.getElementById('boardMessage').value = ''; render(await provider.list()); say('Mensaje guardado y leído del servidor. Ya puedes buscarlo en la lista y probar a recargar la página.'); }
+  try { await provider.insert(alias,message); document.getElementById('boardCode').value = ''; document.getElementById('boardMessage').value = ''; render(await provider.list()); say('Mensaje guardado y leído del servidor. Ya puedes buscarlo en la lista y probar a recargar la página.'); }
   catch(e) { say('No se ha confirmado el guardado. ' + e.message + ' Puedes actualizar para comprobarlo antes de reenviar.'); }
   finally { busy = false; fields.disabled = false; }
 });
@@ -115,7 +115,11 @@ try {
     ? 'Conexión seleccionada: MySQL · base local de WAMP.'
     : 'Conexión seleccionada: Supabase · base de datos en Internet.';
   if (config.provider === 'php') provider = phpProvider(config);
-  else if (config.provider === 'supabase') provider = supabaseProvider(config);
+  else if (config.provider === 'supabase') {
+    document.getElementById('boardPrivacy').hidden = false;
+    document.getElementById('boardMessage').setAttribute('aria-describedby', 'boardPrivacy boardMessage-help');
+    provider = supabaseProvider(config);
+  }
   else throw new Error('Esta dirección tiene una conexión de tablón desconocida.');
   refresh();
 } catch(e) { say(e.message); }
