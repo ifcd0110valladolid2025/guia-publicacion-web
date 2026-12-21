@@ -106,6 +106,19 @@
                             <strong>permiso</strong> determina quién puede leer o cambiar un archivo. No cambies todos
                             los permisos para probar: anota la dirección y el error y revisa la causa conmigo.
                         </p>
+                        <h2 id="diagnostico-publicacion">¿Es un error de mi web o del servidor?</h2>
+                        <p>Que una web no se abra o que FileZilla no conecte no significa necesariamente que hayas cometido un error. El proveedor puede tener una incidencia temporal. Antes de modificar tus archivos, averigua dónde está el problema.</p>
+                        <ol>
+                            <li><strong>Comprueba la dirección y tu copia local.</strong> Revisa la URL, las rutas, las mayúsculas y minúsculas de los nombres y los archivos que faltan. Abre tu copia en local para comparar.</li>
+                            <li><strong>Comprueba el servicio.</strong> Consulta el <a href="https://status.infinityfree.com/" target="_blank" rel="noopener noreferrer">estado de InfinityFree</a> o el <a href="https://www.githubstatus.com/" target="_blank" rel="noopener noreferrer">estado de GitHub</a>. Distingue entre un fallo del alojamiento, de FTP o del despliegue. Una página de estado sin incidencias no garantiza que tu cuenta o tu sitio funcionen correctamente.</li>
+                            <li><strong>Revisa la publicación.</strong> En FileZilla, consulta el registro de mensajes y las pestañas de transferencias fallidas y satisfactorias; comprueba la carpeta remota. En GitHub Pages, revisa el resultado del despliegue en Actions y la configuración de Settings → Pages.</li>
+                            <li><strong>Comprueba la respuesta en el navegador.</strong> Pulsa F12, abre Red (Network) y recarga la página. Un 404 puede indicar una ruta incorrecta; un 403, una restricción de acceso; un 5xx, un problema al procesar la petición en el servidor. Ninguno de estos códigos identifica por sí solo la causa exacta.</li>
+                            <li><strong>Decide qué hacer.</strong> Si hay una incidencia que afecta a tu servicio, conserva tu copia local y vuelve a comprobarlo cuando se resuelva. Si no la hay, revisa tu configuración, las rutas y los registros. No cambies permisos ni borres archivos sin conocer la causa.</li>
+                        </ol>
+                        <div class="lesson-result">
+                            <strong>Qué deberías observar</strong>
+                            <p>Debes poder explicar qué has comprobado y por qué sospechas de tu código, de la transferencia, del despliegue o del proveedor. Anota la URL, el mensaje de error y la hora; no incluyas contraseñas ni datos privados en tus capturas.</p>
+                        </div>
                         <p><strong>Importante:</strong> WAMP no instala por sí solo un servidor FTP. Para usar el tablón
                             en tu mismo ordenador no necesitas FileZilla; utiliza la sección Servidor local.</p>
                     </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="sitemap.html">Siguiente · Mapa del sitio →</a></nav></article></div></main>

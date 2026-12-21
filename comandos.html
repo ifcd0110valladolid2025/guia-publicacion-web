@@ -105,6 +105,38 @@
                                 tarea del aula requiere esos permisos, consúltame; no intentes saltarte la
                                 restricción.</p>
                         </details>
+                        <h2 id="linux-usuarios-permisos">Antes de practicar con usuarios, grupos y permisos en Linux</h2>
+                        <p>No todas las distribuciones Linux utilizan las mismas herramientas. Una distribución es una variante de Linux que reúne el sistema y sus programas. En <a href="https://bellard.org/jslinux/" target="_blank" rel="noopener noreferrer">JSLinux</a> puedes abrir un entorno de práctica desde el navegador, sin instalar Linux ni obtener permisos de administrador en Windows.</p>
+                        <p>Abre una máquina Linux del laboratorio y escribe las siguientes instrucciones, una a una. No las ejecutes en CMD ni en PowerShell.</p>
+                        <pre><code>cat /etc/os-release
+whoami
+id
+pwd
+ls -ld .
+command -v adduser useradd addgroup groupadd</code></pre>
+                        <ul>
+                            <li><code>cat /etc/os-release</code> identifica la distribución y su versión, si existe ese archivo.</li>
+                            <li><code>whoami</code> muestra tu usuario; <code>id</code> muestra su identificador y los grupos a los que pertenece. El UID 0 corresponde al usuario administrador de Linux (root).</li>
+                            <li><code>pwd</code> muestra tu directorio actual; <code>ls -ld .</code> permite consultar sus permisos, propietario y grupo.</li>
+                            <li><code>command -v</code> indica qué comandos están disponibles. Si alguno no aparece, no des por hecho que está instalado o accesible desde tu terminal.</li>
+                        </ul>
+                        <p>Para crear usuarios o grupos pueden estar disponibles <code>adduser</code> y <code>addgroup</code>, o <code>useradd</code> y <code>groupadd</code>. Sus opciones no son necesariamente iguales. Consulta la ayuda del comando y la documentación de tu distribución antes de usarlo. Por ejemplo, consulta la <a href="https://wiki.alpinelinux.org/wiki/Setting_up_a_new_user" target="_blank" rel="noopener noreferrer">guía de usuarios de Alpine Linux</a>.</p>
+                        <h3>Practica primero con un archivo propio</h3>
+                        <p>En una carpeta de trabajo donde puedas escribir, ejecuta las instrucciones siguientes. Si la carpeta ya existe, elige otro nombre y adapta las rutas. No utilices archivos del sistema ni de otros usuarios.</p>
+                        <pre><code>mkdir practica-permisos
+cd practica-permisos
+touch ejemplo.txt
+ls -l ejemplo.txt
+chmod 600 ejemplo.txt
+ls -l ejemplo.txt
+chmod 644 ejemplo.txt
+ls -l ejemplo.txt</code></pre>
+                        <p>Con 600, solo el propietario puede leer y escribir el archivo. Con 644, el propietario puede leer y escribir y el grupo y los demás usuarios pueden leerlo. Comprueba cómo cambian los permisos que muestra <code>ls -l</code>.</p>
+                        <p>Crear usuarios o grupos y cambiar el propietario de archivos suele requerir privilegios elevados. Si el laboratorio te identifica como root, ese privilegio corresponde al entorno Linux virtual, no al ordenador Windows del aula. Realiza esas tareas solo en una máquina de prácticas autorizada. Si JSLinux no funciona, puedes probar <a href="https://copy.sh/v86/" target="_blank" rel="noopener noreferrer">v86</a> con una imagen Linux adecuada; verifica de nuevo los comandos y permisos.</p>
+                        <div class="lesson-result">
+                            <strong>Qué deberías observar</strong>
+                            <p>Identifica la distribución, tu usuario, tus grupos y los comandos disponibles. Compara los permisos de ejemplo.txt antes y después de cada cambio. No necesitas permisos de administrador en Windows para esta práctica.</p>
+                        </div>
                     </div><nav class="next" aria-label="Continuar"><a href="index.html#indice">← Índice del módulo</a> <a href="ftp.html">Siguiente · Subir archivos →</a></nav></article></div></main>
 <footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
 <section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>
