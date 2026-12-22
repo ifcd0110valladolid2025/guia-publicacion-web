@@ -62,18 +62,14 @@
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="mast"><div class="wrap top"><a class="brand" href="./"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
 <nav aria-label="Navegación principal"><a href="./">Inicio</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
-<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="./">Inicio</a> <span aria-hidden="true">/</span> Rastreo</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html" aria-current="page">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html" aria-current="page">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="robots" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Indica qué carpetas puede recorrer un buscador</h1><p class="intro">Imagina que estás preparando una sección del taller en la carpeta de pruebas. ¿Cómo pedirías a los buscadores que aún no la recorran? Escribe una regla en robots.txt y prueba qué ocurre al añadir una excepción.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Una carpeta en preparación</h2><p>El taller prepara contenido en /pruebas/. Elige el asterisco en el formulario y escribe /pruebas/ en la ruta que se pide no rastrear. Añade la regla y genera el archivo. Disallow: /pruebas/ es la petición que leerá el robot.</p><a class="tool-link" href="#robotsForm">Crear una regla ↓</a></section><div>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="./">Inicio</a> <span aria-hidden="true">/</span> Rastreo</nav><details class="mobile-index"><summary>Elegir otro tema</summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html" aria-current="page">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div><p>Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div><p>Publicar y describir</p><a href="ftp.html">Subir archivos</a><a href="sitemap.html">Mapa del sitio</a><a href="robots.html" aria-current="page">Rastreo</a><a href="meta.html">Título y descripción</a></div><div><p>Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article id="robots" class="chapter"><header class="chapter-head"><p class="kicker">Publicar y describir</p><h1>Indica qué carpetas puede recorrer un buscador</h1><p class="intro">El taller tiene una carpeta en pruebas. Vas a pedir a los buscadores que la omitan, salvo una parte que ya está lista.</p></header><noscript><p>Para usar los formularios, la búsqueda o las casillas de práctica, activa JavaScript en el navegador. Puedes leer los ejemplos y seguir los enlaces con la configuración actual.</p></noscript><section class="worked"><h2>Una carpeta en preparación</h2><p>Usa <code>*</code> para dirigirte a todos los robots. Excluye <code>/pruebas/</code> y permite <code>/pruebas/publica/</code>.</p><a class="tool-link" href="#robotsForm">Crear una regla ↓</a></section>
+<figure class="captura"><a href="media/capturas/reglas.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar captura de Resultado de robots.txt en otra pestaña"><img loading="lazy" decoding="async" width="763" height="319" src="media/capturas/reglas.png" alt="Resultado de robots.txt. Disallow pide omitir /pruebas/. Allow permite recorrer /pruebas/publica/."></a><figcaption>Disallow pide omitir /pruebas/. Allow permite recorrer /pruebas/publica/. <a href="media/capturas/reglas.png" target="_blank" rel="noopener noreferrer">Ampliar</a></figcaption></figure>
+<div>
                                 <div class="lesson-intro">
                                     
                                     <h2 id="apartado-1">Qué hace un robot de búsqueda</h2>
-                                    <p>Es un programa que recorre páginas y sigue enlaces para conocer su contenido. A
-                                        ese recorrido se le llama <strong>rastreo</strong>. <code>robots.txt</code> es
-                                        un archivo de texto con indicaciones para los robots que decidan respetarlas.
-                                    </p>
-                                    <p>Una regla como <code>Disallow: /pruebas/</code> pide no recorrer esa ruta.
-                                        <strong>No cierra la carpeta, no oculta archivos privados y no garantiza que una
-                                            dirección desaparezca de Google.</strong> Cualquier persona puede leer
-                                        robots.txt.</p>
+                                    <p>Un robot de búsqueda sigue enlaces y lee páginas. El archivo <code>robots.txt</code> le indica qué rutas puede visitar.</p>
+                                    <p><code>Disallow</code> limita el rastreo. Una persona que conozca la dirección aún puede abrir la página.</p>
                                     <h2 id="apartado-2">Prueba estas tres líneas</h2>
                                     <pre><code>User-agent: *
 Disallow: /pruebas/
@@ -92,7 +88,7 @@ Allow: /pruebas/publica/</code></pre>
                                             restringida. Aquí, la parte pública del ejemplo.
                                         </li>
                                     </ul>
-                                    <h2 id="apartado-3">Qué debes hacer</h2>
+                                    <h2 id="apartado-3">Paso a paso</h2>
                                     <ol>
                                         <li>Deja seleccionado el asterisco en Robot.</li>
                                         <li>Escribe <code>/pruebas/</code> en Ruta que no se debe rastrear y
@@ -108,15 +104,7 @@ Allow: /pruebas/publica/</code></pre>
                                     <details>
                                         <summary>Si quiero que una página no salga en el buscador, ¿qué necesito?
                                         </summary>
-                                        <p><strong><a href="glosario.html#glosario-noindex">noindex</a></strong> es una indicación para
-                                            pedir al buscador que no incluya una página en su catálogo. En una página
-                                            HTML se puede escribir
-                                            <code>&lt;meta name="robots" content="noindex"&gt;</code> dentro de
-                                            <code>&lt;head&gt;</code>, la parte del archivo que describe la página.
-                                            También puede enviarse una cabecera X-Robots-Tag, una información que añade
-                                            el servidor a su respuesta. Para leer noindex, el buscador debe poder
-                                            rastrear la página: bloquearla a la vez en robots.txt impide que vea esa
-                                            indicación.</p>
+                                        <p>Si una página no debe salir en los resultados, usa <a href="glosario.html#glosario-noindex">noindex</a> en su HTML. El buscador necesita poder leer esa indicación. No bloquees su rastreo.</p>
                                         <p>Si el contenido debe ser privado, necesitas que el servidor compruebe quién
                                             entra (<strong><a href="glosario.html#glosario-autenticacion">autenticación</a></strong>) y qué
                                             puede consultar (<strong><a href="glosario.html#glosario-autorizacion">autorización</a></strong>). robots.txt

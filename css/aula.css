@@ -188,3 +188,30 @@ footer { background:var(--ink); color:#fff; }
 .ruta-publicacion h2 {font:600 clamp(1.8rem,3.5vw,3.2rem) var(--serif)}
 .ruta-publicacion ol {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.8rem;padding-left:1.3rem}
 .ruta-publicacion strong {display:block}
+
+/* La miniatura se amplía con el enlace, incluso sin JavaScript. */
+.chapter .captura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 1.25rem 0;
+  padding: .85rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+}
+.chapter .captura img {
+  display: block;
+  max-width: 100%;
+  max-height: 15rem;
+  width: auto;
+  height: auto;
+  margin: auto;
+  cursor: zoom-in;
+}
+.chapter .captura figcaption {color: var(--ink); font-size: 1rem; line-height: 1.5}
+.chapter .captura small {display: block; margin-top: .5rem; font-size: .875rem}
+.chapter .captura a {overflow-wrap: anywhere}
+@media (max-width: 680px) {
+  .chapter .captura {grid-template-columns: minmax(0, 1fr); gap: .75rem}
+}
