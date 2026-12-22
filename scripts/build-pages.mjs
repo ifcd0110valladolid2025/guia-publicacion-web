@@ -5,7 +5,7 @@ const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'dist');
 await rm(out, { recursive: true, force: true });
 await mkdir(out);
-for (const name of ['index.html', 'wamp.html', 'comandos.html', 'ftp.html', 'sitemap.html', 'robots.html', 'meta.html', 'actividades.html', 'tablon.html', 'glosario.html', 'ejemplo', 'css', 'js', 'media', 'public', 'sitemap.xml', 'robots.txt', 'LICENSE'])
+for (const name of ['index.html', 'wamp.html', 'comandos.html', 'ftp.html', 'sitemap.html', 'robots.html', 'meta.html', 'search-console.html', 'google-analytics.html', 'actividades.html', 'tablon.html', 'glosario.html', 'ejemplo', 'css', 'js', 'media', 'public', 'sitemap.xml', 'robots.txt', 'LICENSE'])
   await cp(join(root, name), join(out, name), { recursive: true });
 await writeFile(join(out,'.nojekyll'),'');
 const allowed = new Set(['.html','.css','.js','.avif','.png','.jpg','.jpeg','.webp','.svg','.gif','.ico','.woff','.woff2','.ttf','.mp4','.webm','.pdf','.xml']);

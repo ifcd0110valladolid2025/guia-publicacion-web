@@ -215,3 +215,100 @@ footer { background:var(--ink); color:#fff; }
 @media (max-width: 680px) {
   .chapter .captura {grid-template-columns: minmax(0, 1fr); gap: .75rem}
 }
+
+/* Recorrido e índice modular. Conserva la identidad editorial de la guía. */
+.ruta-publicacion { padding: clamp(2rem,4vw,3rem) 0; }
+.ruta-publicacion .route-steps {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .75rem;
+  padding:0;
+  margin: 0;
+  list-style: none;
+}
+.route-steps li { display:flex; margin:0; }
+.route-steps a {
+  display:flex;
+  flex-direction:column;
+  gap:.65rem;
+  width:100%;
+  min-width:0;
+  padding:1.2rem;
+  background:#e4efd7;
+  border:1px solid var(--ink);
+  color:var(--ink);
+  text-decoration:none;
+  transition:background-color .15s ease;
+}
+.route-steps li:nth-child(even) a { background:#eee9da; }
+.route-steps a:hover { background:#d3e4c2; }
+.route-steps a:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+.step-number, .group-number {
+  color:var(--accent);
+  font:700 .88rem/1.3 Consolas,"Courier New",monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.step-number { font-size:1.65rem; }
+.route-steps strong { font:600 1.65rem/1.1 var(--serif); }
+.route-steps .step-action { margin-top:auto; padding-top:.35rem; font-weight:650; color:var(--accent); }
+.directory { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+.directory-group {
+  display:grid;
+  grid-template-columns:minmax(12rem,.85fr) minmax(0,2fr);
+  border:1px solid var(--line);
+  background:#fffefa;
+  scroll-margin-top:1rem;
+}
+.directory-group:target { outline:3px solid #557344; outline-offset:3px; }
+.group-heading { padding:clamp(1.1rem,2.4vw,1.8rem); background:#e4efd7; border-right:1px solid var(--line); }
+.directory-group:nth-child(even) .group-heading { background:#eee9da; }
+.group-heading p { margin:0; line-height:1.45; }
+.group-heading .group-number { margin-bottom:.45rem; }
+.directory-group .group-heading h3 {
+  font:600 clamp(1.55rem,2.6vw,2.1rem)/1.1 var(--serif);
+  padding:0;
+  border:0;
+  margin:0 0 .65rem;
+}
+.group-entries { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1.25rem; align-content:start; padding:.45rem 1.25rem 1rem; }
+.group-entries .entry { min-height:4.7rem; }
+.group-entries .entry:hover { color:var(--ink); background:#f4f3e8; }
+.group-entries .entry:only-child { grid-column:1/-1; }
+.rail-num { color:var(--accent); margin-right:.2rem; }
+.rail-group.current-group { border-left:3px solid #557344; padding-left:.65rem; }
+.rail-group:not(.current-group) { padding-left:calc(.65rem + 3px); }
+.rail-group a[aria-current="page"] { background:#e4efd7; padding-inline:.35rem; text-decoration:none; }
+.mobile-current,.outline-count { color:var(--muted); font-size:.84rem; font-weight:500; margin-left:.55rem; }
+.chapter-outline { margin:-.5rem 0 1.5rem; border:1px solid var(--line); padding:.75rem 1rem; background:#fffefa; }
+.chapter-outline ol { margin:.35rem 0 0; padding-left:1.4rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem 1.6rem; }
+.chapter-outline li+li { margin:0; }
+.chapter-outline a { color:var(--ink); }
+.chapter h2[id]:target { text-decoration:underline; text-decoration-color:#557344; text-underline-offset:.2em; }
+@media(max-width:980px) {
+  .ruta-publicacion .route-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .group-entries { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:660px) {
+  .directory-group { grid-template-columns:minmax(0,1fr); }
+  .group-heading { border-right:0; border-bottom:1px solid var(--line); }
+  .group-entries { padding:.35rem 1rem .75rem; }
+  .chapter-outline ol { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:430px) {
+  .ruta-publicacion .route-steps { grid-template-columns:minmax(0,1fr); }
+  .route-steps a { gap:.4rem; }
+}
+@media(prefers-reduced-motion:reduce) { .route-steps a { transition:none; } }
+@media print { .chapter-outline { display:none; } }
+
+/* El índice sigue al alcance incluso en lecciones largas. */
+@media(min-width:801px) {
+  .rail { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow-y:auto; padding-bottom:.5rem; }
+  .cover { padding-block:clamp(2rem,4vw,4rem); }
+}
+@media(max-width:430px) {
+  .route-steps a { display:grid; grid-template-columns:2.5rem minmax(0,1fr); gap:.25rem .75rem; }
+  .route-steps .step-number { grid-row:1/4; align-self:start; }
+  .route-steps .step-action { padding-top:.1rem; }
+}

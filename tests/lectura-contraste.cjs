@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const root=process.argv[2]||'http://guia-publicacion-web/';
 const folder=process.env.AULA_QA_DIR||require('node:path').resolve(__dirname,'../test-results/lectura');fs.mkdirSync(folder,{recursive:true});
-const tabs=['inicio','wamp','ftp','sitemap','robots','meta','comandos','actividades','tablon','glosario'];
+const tabs=['inicio','wamp','ftp','sitemap','robots','meta','search-console','google-analytics','comandos','actividades','tablon','glosario'];
 async function auditContrast(page){return page.evaluate(()=>{
  const rgb=s=>{const n=s.match(/[\d.]+/g)?.map(Number)||[0,0,0];return [n[0],n[1],n[2],n.length>3?n[3]:1]};
  const over=(top,bottom)=>{const a=top[3]+bottom[3]*(1-top[3]);return [...top.slice(0,3).map((v,i)=>(v*top[3]+bottom[i]*bottom[3]*(1-top[3]))/a),a]};

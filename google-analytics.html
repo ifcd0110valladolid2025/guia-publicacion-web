@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mide lo que ocurre en tu web</title>
+<meta name="description" content="Aprende a configurar Google Analytics 4, medir con consentimiento e interpretar informes de visitas.">
+<link rel="canonical" href="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/google-analytics.html">
+<meta property="og:title" content="Mide lo que ocurre en tu web"><meta property="og:description" content="Aprende a configurar Google Analytics 4, medir con consentimiento e interpretar informes de visitas.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/google-analytics.html">
+<meta property="og:image" content="https://ifcd0110valladolid2025.github.io/guia-publicacion-web/media/images/publicacion-web.avif"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/vendor/bootstrap-icons.css">
+<link rel="stylesheet" href="css/aula.css">
+<script defer src="js/consent-ga4.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/google-analytics.html",
+      "name": "Mide lo que ocurre en tu web",
+      "description": "Aprende a configurar Google Analytics 4, medir con consentimiento e interpretar informes de visitas.",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Person",
+        "name": "Profe Ricardo"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/#sitio",
+        "url": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/",
+        "name": "Guía de publicación web · MF0952_2",
+        "inLanguage": "es"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Google Analytics",
+          "item": "https://ifcd0110valladolid2025.github.io/guia-publicacion-web/google-analytics.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast"><div class="wrap top"><a class="brand" href="./"><span aria-hidden="true" class="brand-icon">↗</span>Publicación web</a>
+<nav aria-label="Navegación principal"><a href="./">Inicio</a><a href="./#indice">Temas</a><a href="actividades.html">Actividades</a><a href="tablon.html">Tablón</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main id="contenido" tabindex="-1" class="wrap"><nav class="crumb" aria-label="Ruta"><a href="./">Inicio</a> <span aria-hidden="true">/</span> Google Analytics</nav><details class="mobile-index"><summary>Temas de la guía <span class="mobile-current">03 / Google Analytics</span></summary><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div class="rail-group"><p><span class="rail-num">01</span> Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div class="rail-group"><p><span class="rail-num">02</span> Publicar la web</p><a href="ftp.html">Subir archivos</a></div><div class="rail-group current-group"><p><span class="rail-num">03</span> Visibilidad y análisis</p><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a><a href="search-console.html">Google Search Console</a><a href="google-analytics.html" aria-current="page">Google Analytics</a></div><div class="rail-group"><p><span class="rail-num">04</span> Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></details><div class="study-layout"><aside class="rail"><nav aria-label="Temas del módulo"><h2>En esta guía</h2><div class="rail-group"><p><span class="rail-num">01</span> Preparar la web</p><a href="wamp.html">Servidor local</a><a href="comandos.html">Carpetas y terminal</a></div><div class="rail-group"><p><span class="rail-num">02</span> Publicar la web</p><a href="ftp.html">Subir archivos</a></div><div class="rail-group current-group"><p><span class="rail-num">03</span> Visibilidad y análisis</p><a href="sitemap.html">Mapa del sitio</a><a href="robots.html">Rastreo</a><a href="meta.html">Título y descripción</a><a href="search-console.html">Google Search Console</a><a href="google-analytics.html" aria-current="page">Google Analytics</a></div><div class="rail-group"><p><span class="rail-num">04</span> Practicar y consultar</p><a href="actividades.html">Actividades guiadas</a><a href="tablon.html">Tablón del aula</a><a href="glosario.html">Glosario</a></div></nav></aside><article class="chapter"><header class="chapter-head"><p class="kicker">Bloque 03 / Visibilidad y análisis</p><h1>Mide lo que ocurre en tu web</h1><p class="intro">Aprende a configurar Google Analytics 4, medir con consentimiento e interpretar informes de visitas.</p></header><details class="chapter-outline"><summary>En esta página <span class="outline-count">10 apartados</span></summary><nav aria-label="Contenido de la lección"><ol><li><a href="#tema-1">¿En qué se diferencia de Search Console?</a></li><li><a href="#tema-2">1. Aprende con datos que ya existen</a></li><li><a href="#tema-3">2. Crea una propiedad para tu web</a></li><li><a href="#tema-4">3. Configura la etiqueta de Google</a></li><li><a href="#tema-5">4. Antes de empezar a medir, piensa en la privacidad</a></li><li><a href="#tema-6">5. Comprueba que se recogen datos</a></li><li><a href="#tema-7">6. Consulta los informes y aprende a tomar decisiones</a></li><li><a href="#tema-8">7. Recibe un informe por correo (opcional)</a></li><li><a href="#tema-9">Ponlo en práctica</a></li><li><a href="#tema-10">Consulta la documentación oficial</a></li></ol></nav></details>
+<section class="worked">
+    <h2>¿Qué vas a conseguir?</h2>
+    <p>Aprender a medir qué ocurre dentro de tu web, comprobar si llegan datos y convertir esos datos en decisiones sobre su diseño y contenido.</p>
+    <p><strong>Tiempo orientativo:</strong> 30–40 minutos. Puedes empezar con la cuenta de demostración aunque todavía no hayas configurado tu web. Los informes de tu propia propiedad pueden tardar entre 24 y 48 horas.</p>
+    <a class="tool-link" href="https://analytics.google.com/">Abrir Google Analytics ↗</a>
+</section>
+<section>
+    <h2 id="tema-1">¿En qué se diferencia de Search Console?</h2>
+    <p>Imagina que 30 personas encuentran la web del taller buscando "reparación de bicicletas". <a href="search-console.html">Search Console</a> nos ayuda a entender el rendimiento en los resultados de Google. Google Analytics 4 (GA4) nos ayuda a saber qué hacen las personas que visitan la web y de dónde llegan las visitas medidas, también desde otros canales.</p>
+    <p>Por ejemplo, si muchos visitantes consultan los servicios pero pocos llegan a contacto, podríamos revisar si el enlace a contacto resulta fácil de encontrar. Es una hipótesis que debemos comprobar, no una conclusión automática.</p>
+    <h2 id="tema-2">1. Aprende con datos que ya existen</h2>
+    <ol><li>Abre la <a href="https://support.google.com/analytics/answer/6367342?hl=es">cuenta de demostración de Google</a> e inicia sesión.</li><li>En la documentación, elige el acceso a la propiedad GA4 de Google Merchandise Store. Es una tienda real con datos de demostración disponibles para aprender; no puedes editar su configuración.</li><li>En Google Analytics, verifica que has elegido esa propiedad en el selector superior. En el menú izquierdo, abre <strong>Informes</strong>.</li></ol>
+    <p>Podemos hacer toda la parte de interpretación con esta propiedad sin instalar una etiqueta en la web del aula. Para medir nuestro propio proyecto, seguiremos con una propiedad distinta.</p>
+    <h2 id="tema-3">2. Crea una propiedad para tu web</h2>
+    <ol>
+        <li>Entra en <a href="https://analytics.google.com/">Google Analytics</a> con tu cuenta. Si es tu primera vez, pulsa <strong>Empezar a medir</strong>. Si ya tienes una cuenta, abre <strong>Administrar</strong> (rueda dentada, abajo a la izquierda) y elige crear cuenta o propiedad según corresponda.</li>
+        <li>Asigna a la cuenta un nombre que te permita reconocerla y revisa las opciones de uso compartido de datos. Una cuenta puede contener varias propiedades.</li>
+        <li>Crea la propiedad GA4. Pon un nombre reconocible a tu sitio, selecciona la zona horaria de España peninsular si trabajas en la península y euro como moneda, si procede. La propiedad reúne los datos del proyecto.</li>
+        <li>Completa las preguntas sobre el proyecto y selecciona sus objetivos. Lee y acepta las condiciones si estás autorizado para hacerlo. Los objetivos determinan algunos de los informes que se muestran en el menú.</li>
+        <li>En la pantalla para recoger datos, elige <strong>Web</strong>. Si no aparece, ve a <strong>Administrar → Recogida y modificación de datos → Flujos de datos → Añadir flujo → Web</strong>.</li>
+        <li>Escribe la URL pública con el protocolo correcto, añade un nombre al flujo y pulsa el botón para crear el flujo. Revisa las opciones de medición mejorada; no actives funciones que no necesites o que puedan recoger información personal.</li>
+    </ol>
+    <h2 id="tema-4">3. Configura la etiqueta de Google</h2>
+    <p>Crear la propiedad no instala Analytics en nuestra web. Para que la propiedad pueda recibir datos, debe haber una etiqueta asociada al flujo web que acabamos de crear.</p>
+    <ol><li>Abre el flujo web en <strong>Administrar → Recogida y modificación de datos → Flujos de datos</strong>.</li><li>Localiza el ID de medición que empieza por <code>G-</code>. Dentro de <strong>Etiqueta de Google</strong>, abre las instrucciones de instalación manual (puede estar dentro de <strong>Configurar ajustes de etiquetas</strong>).</li><li>Copia el fragmento propio de tu propiedad. Google indica que se sitúe inmediatamente después de abrir <code>&lt;head&gt;</code> en las páginas. Antes de pegarlo, lee el apartado de privacidad que viene a continuación.</li></ol>
+    <pre><code>&lt;head&gt;
+    &lt;!-- Aquí va la etiqueta de TU propiedad,
+         gestionada por tu sistema de consentimiento --&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Taller del barrio&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+    <p>El fragmento anterior solo muestra el lugar; no activa la medición. En una web con consentimiento, la herramienta que gestiona las preferencias debe impedir que cargue GA4 hasta que se acepte la analítica. No pegues sin más el código de Google de forma que se ejecute en todas las visitas.</p>
+    <p>En una web estática con varios HTML debe existir una sola instalación de la etiqueta por página y utilizar el mismo ID de medición del proyecto, normalmente mediante un script común de consentimiento. Si usas Google Tag Manager o un sistema que ya instala la etiqueta, no añadas otra copia. Busca el ID y <code>gtag</code> antes de añadir código. Una etiqueta de verificación de Search Console no es la etiqueta de Analytics.</p>
+    <h2 id="tema-5">4. Antes de empezar a medir, piensa en la privacidad</h2>
+    <p>En España, para el uso habitual de GA4 con cookies de análisis, primero debemos informar y obtener consentimiento válido. La opción de rechazar debe ser tan visible y fácil como la de aceptar y tiene que poder cambiarse después.</p>
+    <ul><li>Explica en tu política de privacidad y cookies quién es el responsable, qué datos se tratan, finalidades, terceros, duración y cómo ejercer los derechos.</li><li>Utiliza un mecanismo de consentimiento que bloquee Analytics mientras no se acepte y detenga la medición si se retira el permiso. No envíes correos electrónicos, nombres, teléfonos ni otros datos identificativos en URLs, eventos o parámetros.</li><li>Revisa los ajustes de privacidad de GA4 y prueba ambos recorridos; primero rechazar y comprobar en DevTools → Red que no se cargan ni envían peticiones de Analytics, luego aceptar y comprobar la medición. No confundas añadir un aviso con bloquear realmente la etiqueta.</li></ul>
+    <p>En esta guía puedes consultar <a href="public/politica-privacidad.html">Privacidad y cookies</a>. Para tu proyecto, adapta la información y la configuración a tu situación; utiliza como referencia la <a href="https://www.aepd.es/guias/guia-cookies.pdf">guía de cookies de la AEPD</a>. Si todavía no dispones de un sistema de consentimiento correcto, practica con la cuenta demo y no actives el seguimiento en tu sitio público.</p>
+    <h2 id="tema-6">5. Comprueba que se recogen datos</h2>
+    <ol><li>Después de implementar el consentimiento, publica los cambios en todas las páginas necesarias de tu propio sitio.</li><li>Abre tu web publicada en otra pestaña, acepta la analítica si quieres participar en la prueba y visita dos páginas.</li><li>En Analytics, selecciona tu propiedad (no la demo) y abre <strong>Informes → En tiempo real</strong>. Espera unos minutos, observa si aparece la actividad y revisa los títulos de las páginas o los eventos.</li></ol>
+    <div class="lesson-result"><strong>Qué deberías observar</strong><p>El informe de tiempo real muestra actividad reciente cuando se ha medido correctamente. Un evento <code>page_view</code> representa una visualización de página, no necesariamente una persona distinta. Los informes habituales pueden tardar 24–48 horas.</p></div>
+    <details><summary>¿Y si no veo datos?</summary><p>Comprueba que estás en la propiedad adecuada y con el ID correcto, que los archivos modificados están publicados, que has aceptado la analítica y que no hay bloqueadores impidiendo la prueba. En DevTools, mira Red y Consola. No suprimas la configuración de privacidad para conseguir visitas en un informe. Si GA4 se carga dos veces, revisa el código antes de tocar nada más.</p></details>
+    <h2 id="tema-7">6. Consulta los informes y aprende a tomar decisiones</h2>
+    <p>En <strong>Informes</strong>, fija un intervalo de fechas (por ejemplo, los últimos 28 días). Busca los nombres siguientes; según los objetivos seleccionados, pueden aparecer en "Ciclo de vida" u "Objetivos de negocio".</p>
+    <dl><dt>Adquisición de tráfico</dt><dd>Compara las sesiones procedentes de Google, enlaces de redes sociales, otras webs o accesos directos. Por ejemplo, si un enlace desde redes aporta muchas sesiones, revisa también cómo interactúan con la web.</dd><dt>Páginas y pantallas</dt><dd>Compara las páginas más vistas y sus datos de interacción. No confundas visualizaciones con usuarios únicos.</dd><dt>Eventos</dt><dd>Comprueba las acciones registradas, como visualizaciones o descargas cuando estén configuradas. No todos los clics internos se registran automáticamente.</dd></dl>
+    <div class="table-responsive"><table class="table"><caption>Ejemplo de datos ficticios del taller en 28 días</caption><thead><tr><th scope="col">Página</th><th scope="col">Visualizaciones</th><th scope="col">Usuarios activos</th></tr></thead><tbody><tr><th scope="row">/servicios.html</th><td>120</td><td>80</td></tr><tr><th scope="row">/contacto.html</th><td>15</td><td>12</td></tr></tbody></table></div>
+    <p>¿Qué harías si la página de servicios tiene muchas visitas pero la de contacto apenas se consulta? Antes de seguir, piensa qué cambio tendría sentido.</p><details><summary>Ver una posible decisión de mejora</summary><p>Revisaría la llamada a la acción, la navegación en móvil y la facilidad para encontrar los datos de contacto. No presupongas que son las mismas personas; mide el flujo de navegación antes de afirmarlo. Después haría un cambio pequeño y compararía periodos equivalentes.</p></details>
+    <h2 id="tema-8">7. Recibe un informe por correo (opcional)</h2>
+    <p>Si administras la propiedad, puedes abrir un informe en <strong>Informes</strong>, pulsar el icono para compartirlo y elegir <strong>Programar correo</strong> en las opciones de envío. Selecciona destinatarios con acceso a la propiedad, frecuencia (por ejemplo, semanal) y formato disponible. Revisa el resumen y guarda la programación. No compartas datos con personas sin autorización.</p>
+    <h2 id="tema-9">Ponlo en práctica</h2>
+    <ol><li>En tu propia propiedad o en la cuenta demo, selecciona un periodo y localiza tres cifras de páginas y tráfico.</li><li>Indica qué página es la más vista, qué canal aporta más sesiones y qué mejora concreta probarías.</li><li>Si has configurado GA4, comprueba los datos en tiempo real y los dos recorridos de consentimiento.</li></ol>
+    <div class="lesson-result"><strong>Sabrás que lo has hecho bien cuando…</strong><p>Puedas explicar las diferencias entre Search Console y Analytics, identificar la procedencia de las sesiones, interpretar visualizaciones y proponer una mejora basada en los datos.</p></div>
+    <h2 id="tema-10">Consulta la documentación oficial</h2>
+    <ul><li><a href="https://support.google.com/analytics/answer/9304153?hl=es">Configurar GA4 para una web</a> y <a href="https://support.google.com/analytics/answer/15756615?hl=es">configurar la etiqueta</a>.</li><li><a href="https://support.google.com/analytics/answer/9333790?hl=es">Confirmar la recogida de datos</a>, <a href="https://support.google.com/analytics/answer/12923437?hl=es">adquisición de tráfico</a> y <a href="https://support.google.com/analytics/answer/12926732?hl=es">páginas y pantallas</a>.</li><li><a href="https://support.google.com/analytics/answer/13722168?hl=es">Programar informes</a>.</li></ul>
+</section>
+<nav class="next" aria-label="Continuar"><a href="./#indice">← Índice del módulo</a><a href="actividades.html">Siguiente · Actividades guiadas →</a></nav></article></div></main>
+<footer><div class="wrap foot"><span>MF0952_2 · Publicación de páginas web<br>Material de aula de Profe Ricardo</span><a href="public/politica-privacidad.html">Privacidad y cookies</a><a href="mailto:ifcd0110valladolid2025@gmail.com">Escríbeme</a></div></footer>
+<section hidden id="cookie-banner" aria-label="Preferencias de analítica"><div class="wrap consent"><p>¿Permites que esta guía mida las visitas con Google Analytics? Puedes cambiar tu elección en Privacidad y cookies.</p><div><button id="cookie-reject" type="button">Rechazar</button> <button id="cookie-accept" type="button">Aceptar</button></div></div></section></body></html>
